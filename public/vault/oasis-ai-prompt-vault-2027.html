@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oasis AI Prompt Vault 2027 — 60 Bilingual Business & Productivity Prompts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050a12;
+      --card: #0e172a;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-l: #34d399;
+      --cyan: #67e8f9;
+      --amber: #fcd34d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(800px 420px at 85% 0%, rgba(16,185,129,0.14), transparent 65%),
+        radial-gradient(700px 420px at 10% 10%, rgba(6,182,212,0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      padding: 40px 0 26px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(52,211,153,0.35);
+      color: var(--emerald-l);
+    }
+    .btn {
+      background: #132038;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--emerald-l); }
+    .btn.primary {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #03151a;
+      border: none;
+    }
+    h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); max-width: 720px; font-size: 0.98rem; }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active, .pill:hover { background: rgba(16,185,129,0.18); border-color: var(--emerald-l); color: #fff; }
+    input[type="search"] {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      min-width: 240px;
+      outline: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .prompt-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      break-inside: avoid;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .num { font-size: 0.74rem; color: var(--cyan); font-weight: 800; }
+    .cat-tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(148,163,184,0.12);
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+    .prompt-title { font-size: 1rem; font-weight: 800; color: #fff; }
+    .prompt-text {
+      background: #060b14;
+      border: 1px solid rgba(148,163,184,0.14);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      flex: 1;
+      white-space: pre-wrap;
+    }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tip { font-size: 0.74rem; color: var(--amber); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-start: 20px;
+      background: #0b2421;
+      border: 1px solid var(--emerald-l);
+      color: #d1fae5;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .toast.show { display: block; }
+    footer {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    @media print {
+      body { background: #fff; color: #000; }
+      .controls, .btn, .toast { display: none !important; }
+      .prompt-card { background: #fff; border: 1px solid #cbd5e1; }
+      .prompt-text { background: #f8fafc; color: #111827; border: 1px solid #e2e8f0; }
+      .prompt-title { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-bar">
+        <div class="brand">
+          <span>🌴 Oasis Digital • الواحة الرقمية</span>
+          <span class="badge">Commercial Digital Product • $19</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="toggleLang()" id="langBtn">العربية</button>
+          <button class="btn primary" onclick="window.print()" id="printBtn">🖨️ Save / Print PDF</button>
+        </div>
+      </div>
+      <h1 id="pageTitle">The 2027 AI Prompt Vault: 60 Ready-to-Use Prompts</h1>
+      <p class="subtitle" id="pageSub">Copy-paste battle-tested prompts for ChatGPT, Google Gemini & Claude. Built for freelancers, digital sellers, marketers, and business owners worldwide.</p>
+    </header>
+
+    <div class="controls">
+      <div class="pills" id="catPills"></div>
+      <input type="search" id="searchBox" oninput="render()" placeholder="Search prompts..." />
+    </div>
+
+    <div class="grid" id="promptsGrid"></div>
+
+    <footer id="footerText">
+      © 2027 Oasis Digital (الواحة). Personal & Commercial Use License included for verified buyers. Replace [BRACKETS] with your own details before running any prompt.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CATS = {
+      all: { en: 'All (60)', ar: 'الكل (60)' },
+      business: { en: 'Business & Strategy', ar: 'الأعمال والاستراتيجية' },
+      marketing: { en: 'Marketing & Copy', ar: 'التسويق والإعلانات' },
+      social: { en: 'Social Media', ar: 'صناعة المحتوى' },
+      sales: { en: 'Sales & Clients', ar: 'المبيعات والعملاء' },
+      productivity: { en: 'Productivity & Study', ar: 'الإنتاجية والتعلم' },
+      ecommerce: { en: 'E-Commerce & Launch', ar: 'المتاجر وإطلاق المنتجات' },
+    };
+
+    const PROMPTS = [
+      // BUSINESS & STRATEGY (10)
+      { cat:'business', tEn:'One-Page Business Plan', tAr:'خطة عمل من صفحة واحدة', en:'Act as a senior startup advisor. Create a concise one-page business plan for [BUSINESS IDEA] targeting [TARGET AUDIENCE] with a budget of [BUDGET]. Include value proposition, revenue model, top 3 acquisition channels, key risks, and 30-day launch milestones.', ar:'تصرّف كمستشار شركات ناشئة خبير. أنشئ خطة عمل مختصرة من صفحة واحدة لفكرة [فكرة المشروع] تستهدف [الجمهور المستهدف] بميزانية [الميزانية]. اشمل القيمة المضافة، نموذج الربح، أهم 3 قنوات لجلب العملاء، المخاطر الرئيسية، وخطة إطلاق لمدة 30 يوماً.' },
+      { cat:'business', tEn:'Profitable Niche Finder', tAr:'اكتشاف مجال مربح', en:'Suggest 10 profitable micro-niches in [INDUSTRY] with high buyer intent and low competition. For each niche, list: the main pain point, ideal customer, a $19–$49 digital product idea, and a quick validation method.', ar:'اقترح 10 مجالات فرعية مربحة داخل قطاع [المجال] ذات طلب شراء عالٍ ومنافسة منخفضة. لكل مجال اذكر: المشكلة الأساسية، العميل المثالي، فكرة منتج رقمي بسعر 19–49 دولاراً، وطريقة تحقق سريعة.' },
+      { cat:'business', tEn:'Pricing Strategy Builder', tAr:'استراتيجية التسعير الذكي', en:'Design a 3-tier pricing table (Starter, Pro, VIP) for [PRODUCT/SERVICE] aimed at [CUSTOMER TYPE]. Apply value-based pricing psychology, list clear features per tier, and highlight why the middle tier is the best value.', ar:'صمّم جدول تسعير من 3 باقات (أساسية، احترافية، VIP) لـ [المنتج/الخدمة] الموجهة لـ [نوع العميل]. استخدم علم نفس التسعير المبني على القيمة، وحدد مزايا كل باقة وأسباب تميز الباقة الوسطى.' },
+      { cat:'business', tEn:'Competitor Gap Analysis', tAr:'تحليل نقاط ضعف المنافسين', en:'Analyze the top 5 common complaints customers have about [COMPETITOR OR PRODUCT TYPE]. Turn each complaint into a concrete product advantage and a marketing hook I can use immediately.', ar:'حلّل أكثر 5 شكاوى شيوعاً لدى العملاء حول [المنافس أو نوع المنتج]. حوّل كل شكوى إلى ميزة تنافسية واضحة وعبارة تسويقية جذابة يمكنني استخدامها فوراً.' },
+      { cat:'business', tEn:'Freelance Offer Packaging', tAr:'تحويل المهارة إلى خدمة مدفوعة', en:'Turn my skill in [SKILL] into 3 fixed-price freelance packages that solve urgent problems for [TARGET INDUSTRY]. Include package name, deliverables, turnaround time, suggested USD price, and 1 sentence pitch.', ar:'حوّل مهارتي في [المهارة] إلى 3 باقات عمل حر بأسعار ثابتة تحل مشاكل عاجلة لدى [القطاع المستهدف]. اشمل اسم الباقة، المخرجات، مدة التسليم، السعر المقترح بالدولار، وجملة عرض مختصرة.' },
+      { cat:'business', tEn:'90-Day Solo Roadmap', tAr:'خارطة طريق 90 يوماً', en:'Build a realistic 90-day roadmap to take [PROJECT] from $0 to $[GOAL]/month working [HOURS] hours per day. Break it into weekly action items with measurable KPIs.', ar:'ضع خارطة طريق واقعية لمدة 90 يوماً للوصول بـ [المشروع] من 0 إلى [الهدف] دولار شهرياً بالعمل [عدد الساعات] ساعات يومياً، مقسّمة إلى مهام أسبوعية ومؤشرات قياس واضحة.' },
+      { cat:'business', tEn:'Customer Avatar Deep Dive', tAr:'رسم شخصية العميل المثالي', en:'Create a detailed buyer persona for [PRODUCT]. Include demographics, goals, top 5 fears/objections, buying triggers, daily online hangouts, and exact phrases they use when searching for a solution.', ar:'أنشئ ملفاً تفصيلياً لشخصية العميل المثالي لـ [المنتج]. اشمل الفئة العمرية، الأهداف، أهم 5 مخاوف/اعتراضات، محفزات الشراء، المنصات التي يتواجد فيها، والعبارات التي يبحث بها عن الحل.' },
+      { cat:'business', tEn:'SOP Process Writer', tAr:'كتابة دليل خطوات العمل', en:'Write a clear, step-by-step Standard Operating Procedure (SOP) for [REPEATED TASK] so a beginner or assistant can complete it with zero confusion. Include checklist, tools needed, and quality criteria.', ar:'اكتب دليل إجراءات قياسي (SOP) واضحاً خطوة بخطوة لـ [المهمة المتكررة] بحيث يستطيع أي مبتدئ أو مساعد تنفيذها بسهولة. اشمل قائمة تحقق، الأدوات المطلوبة، ومعايير الجودة.' },
+      { cat:'business', tEn:'Decision Matrix Advisor', tAr:'مساعد اتخاذ القرار', en:'Help me decide between [OPTION A] and [OPTION B] for [GOAL]. Build a weighted comparison table across cost, time, risk, scalability, and ease of execution, then give a clear recommendation.', ar:'ساعدني في الاختيار بين [الخيار الأول] و[الخيار الثاني] لتحقيق [الهدف]. أنشئ جدول مقارنة يغطي التكلفة، الوقت، المخاطر، قابلية التوسع، وسهولة التنفيذ، ثم قدّم توصية واضحة.' },
+      { cat:'business', tEn:'Monthly Business Review', tAr:'مراجعة الأداء الشهري', en:'Review these monthly numbers: [PASTE METRICS]. Identify the biggest bottleneck, 2 quick wins for next month, 1 activity to stop doing, and 3 concrete priorities ranked by revenue impact.', ar:'راجع هذه الأرقام الشهرية: [ألصق الأرقام]. حدد أكبر عائق للنمو، فرصتين سريعتين للشهر القادم، نشاطاً واحداً يجب التوقف عنه، و3 أولويات مرتبة حسب الأثر المالي.' },
+
+      // MARKETING & COPYWRITING (10)
+      { cat:'marketing', tEn:'High-Converting Landing Page', tAr:'كتابة صفحة هبوط عالية التحويل', en:'Write complete landing page copy for [PRODUCT] priced at [PRICE] targeting [AUDIENCE]. Structure: Hero headline + subheadline + CTA, Problem, Solution, 5 Benefits, Social Proof template, FAQ (5 items), and Final CTA.', ar:'اكتب نصاً كاملاً لصفحة هبوط لـ [المنتج] بسعر [السعر] تستهدف [الجمهور]. الترتيب: عنوان رئيسي + فرعي + زر شراء، المشكلة، الحل، 5 فوائد، نموذج آراء عملاء، 5 أسئلة شائعة، وخاتمة تحفيزية.' },
+      { cat:'marketing', tEn:'10 Scroll-Stopping Headlines', tAr:'10 عناوين تسويقية جذابة', en:'Write 10 high-converting headlines for [PRODUCT/ARTICLE] using different formulas: curiosity, numeric, before/after, urgency, and objection-busting. Keep each under 12 words.', ar:'اكتب 10 عناوين تسويقية تجذب الانتباه فوراً لـ [المنتج/المقال] بأساليب متنوعة: الفضول، الأرقام، قبل/بعد، الإلحاح، وحل الاعتراضات. اجعل كل عنوان أقل من 12 كلمة.' },
+      { cat:'marketing', tEn:'5-Email Welcome Sequence', tAr:'سلسلة 5 رسائل ترحيبية', en:'Write a 5-email automated welcome sequence for new subscribers interested in [TOPIC] leading gently toward buying [PRODUCT]. Include subject lines, preview text, body, and clear CTA.', ar:'اكتب سلسلة من 5 رسائل بريد إلكتروني ترحيبية للمشتركين الجدد المهتمين بـ [الموضوع] تقودهم بسلاسة لشراء [المنتج]. اشمل عنوان الرسالة، النص، والدعوة لاتخاذ إجراء.' },
+      { cat:'marketing', tEn:'Meta / TikTok Ad Scripts', tAr:'نصوص إعلانات ميتا وتيك توك', en:'Write 3 short video ad scripts (20–30 seconds each) for [PRODUCT]. Include: 3-second visual/text hook, problem agitation, solution demo, and strong call-to-action.', ar:'اكتب 3 نصوص إعلانات فيديو قصيرة (20–30 ثانية لكل فيديو) لـ [المنتج]. اشمل خطافاً بصرياً/نصياً في أول 3 ثوانٍ، عرض المشكلة، استعراض الحل، ودعوة واضحة للشراء.' },
+      { cat:'marketing', tEn:'SEO Blog Post Outline', tAr:'هيكل مقال متوافق مع السيو', en:'Create a comprehensive SEO blog outline targeting the keyword "[KEYWORD]". Include H1/H2/H3 headings, search intent, meta title, meta description, internal link ideas, and FAQ schema questions.', ar:'أنشئ هيكلاً شاملاً لمقال متوافق مع SEO يستهدف الكلمة المفتاحية "[الكلمة المفتاحية]". اشمل العناوين الرئيسية والفرعية، نية الباحث، عنوان ووصف ميتا، وأسئلة شائعة.' },
+      { cat:'marketing', tEn:'Objection-Crushing FAQ', tAr:'إجابات تقضي على تردد المشتري', en:'List the 8 biggest objections someone might have before buying [PRODUCT] for [PRICE]. Write empathetic, honest, confidence-building answers suitable for a checkout page FAQ.', ar:'اذكر أكبر 8 اعتراضات أو مخاوف قد تمنع العميل من شراء [المنتج] بسعر [السعر]، واكتب إجابات واضحة ومقنعة تبني الثقة لوضعها في صفحة الدفع.' },
+      { cat:'marketing', tEn:'PAS Copy Rewrite', tAr:'إعادة صياغة بأسلوب PAS', en:'Rewrite the following sales paragraph using the Problem–Agitate–Solution (PAS) framework. Make it sharper, simpler, more emotional, and easier to skim: [PASTE TEXT].', ar:'أعد صياغة هذا النص البيعي باستخدام أسلوب المشكلة–التأكيد–الحل (PAS). اجعله أقصر، أوضح، وأكثر تأثيراً وسهولة في القراءة: [ألصق النص].' },
+      { cat:'marketing', tEn:'Brand Voice Guide', tAr:'دليل نبرة صوت العلامة', en:'Define a distinct brand voice for [BRAND NAME] serving [AUDIENCE]. Give 3 voice adjectives, words we use vs. avoid, 2 sample social captions, and 1 customer support reply.', ar:'حدّد نبرة صوت مميزة لعلامة [اسم العلامة] التي تخدم [الجمهور]. اذكر 3 صفات للنبرة، كلمات نستخدمها وأخرى نتجنبها، نموذجي منشورات، ورداً واحداً لخدمة العملاء.' },
+      { cat:'marketing', tEn:'Lead Magnet Ideas', tAr:'أفكار هدايا مجانية لجذب العملاء', en:'Suggest 7 irresistible free lead magnets related to [TOPIC] that take less than 2 hours to create and naturally lead readers to buy [MAIN PRODUCT].', ar:'اقترح 7 هدايا مجانية رقمية جذابة (Lead Magnets) مرتبطة بـ [الموضوع] يمكن إنشاؤها خلال أقل من ساعتين وتقود القارئ لشراء [المنتج الرئيسي].' },
+      { cat:'marketing', tEn:'Newsletter Issue Generator', tAr:'مولّد نشرة بريدية أسبوعية', en:'Write an engaging weekly newsletter about [TOPIC]. Structure: catchy opening story, 3 actionable tips, 1 recommended tool/resource, and a soft pitch for [OFFER]. Keep it under 400 words.', ar:'اكتب عدداً جذاباً من نشرة بريدية أسبوعية حول [الموضوع]: قصة افتتاحية قصيرة، 3 نصائح عملية، أداة مقترحة واحدة، وإشارة لطيفة لـ [العرض] بأقل من 400 كلمة.' },
+
+      // SOCIAL MEDIA (10)
+      { cat:'social', tEn:'30-Day Content Calendar', tAr:'خطة محتوى لمدة 30 يوماً', en:'Create a 30-day content calendar for [PLATFORM] targeting [AUDIENCE] to sell [PRODUCT]. Balance 40% educational, 30% storytelling/authority, 20% engagement, and 10% direct promotion.', ar:'أنشئ خطة محتوى لمدة 30 يوماً لمنصة [المنصة] تستهدف [الجمهور] لتسويق [المنتج]، بتوازن: 40% تعليمي، 30% قصصي وبناء ثقة، 20% تفاعلي، و10% ترويجي مباشر.' },
+      { cat:'social', tEn:'Viral Short-Form Hook Pack', tAr:'20 خطافاً للفيديوهات القصيرة', en:'Write 20 short-form video hooks (Reels/TikTok/Shorts) about [TOPIC] designed to maximize watch time in the first 2 seconds. Mix contrarian, secret-tip, mistake, and quick-win angles.', ar:'اكتب 20 خطافاً (Hook) لفيديوهات Reels وTikTok وShorts حول [الموضوع] مصممة لجذب الانتباه في أول ثانيتين بأساليب متنوعة (خطأ شائع، سر عملي، نتيجة سريعة).' },
+      { cat:'social', tEn:'Instagram Carousel Script', tAr:'سيناريو كاروسيل إنستغرام', en:'Turn [TOPIC] into an 8-slide Instagram/LinkedIn carousel. Provide exact short text for each slide: Slide 1 hook, Slides 2–7 core value, Slide 8 save/share + CTA.', ar:'حوّل موضوع [الموضوع] إلى كاروسيل من 8 شرائح لإنستغرام أو لينكدإن. اكتب النص المختصر لكل شريحة: الأولى جذابة، من 2 إلى 7 قيمة مركّزة، والثامنة دعوة للحفظ والمشاركة.' },
+      { cat:'social', tEn:'LinkedIn Authority Post', tAr:'منشور لينكدإن لبناء الثقة', en:'Write a punchy LinkedIn post sharing a practical lesson learned about [TOPIC]. Use short single-sentence lines, avoid buzzwords, include 3 takeaways, and end with an engaging question.', ar:'اكتب منشوراً احترافياً لـ LinkedIn يشارك درساً عملياً حول [الموضوع] بأسطر قصيرة وواضحة بعيداً عن المبالغة، مع 3 خلاصات وسؤال ختامي يفتح النقاش.' },
+      { cat:'social', tEn:'YouTube Video Script', tAr:'سيناريو فيديو يوتيوب', en:'Write a structured script for a [MINUTES]-minute YouTube video titled "[TITLE]". Include hook, promise, chapter outline, retention cues, summary, and pinned-comment CTA.', ar:'اكتب سيناريو منظماً لفيديو يوتيوب مدته [المدة] دقائق بعنوان "[العنوان]". اشمل المقدمة الجاذبة، الوعد، فصول الفيديو، نقاط الحفاظ على المشاهدة، الخاتمة، والتعليق المثبت.' },
+      { cat:'social', tEn:'1-to-10 Repurposing Engine', tAr:'إعادة تدوير المحتوى إلى 10 قطع', en:'Repurpose this piece of content into: 3 X/Twitter posts, 1 LinkedIn post, 1 carousel outline, 2 short video scripts, 1 newsletter snippet, 1 poll, and 1 FAQ: [PASTE CONTENT].', ar:'أعد صياغة هذا المحتوى إلى: 3 تغريدات، منشور لينكدإن، هيكل كاروسيل، نصّي فيديو قصيرين، فقرة لنشرة بريدية، استطلاع رأي، وسؤال وجواب: [ألصق المحتوى].' },
+      { cat:'social', tEn:'Authentic Story Post', tAr:'كتابة قصة شخصية مؤثرة', en:'Turn these rough bullet points into a relatable story-driven post that builds trust and subtly mentions [PRODUCT]: [BULLET POINTS]. Keep the tone human and warm.', ar:'حوّل هذه النقاط المختصرة إلى منشور قصصي إنساني يبني الثقة ويشير بلطف إلى [المنتج]: [النقاط]. اجعل الأسلوب طبيعياً ودافئاً.' },
+      { cat:'social', tEn:'Bio & Profile Optimizer', tAr:'تحسين البايو والملف الشخصي', en:'Write 5 optimized social media bio options for [PLATFORM] for someone who helps [AUDIENCE] achieve [RESULT] through [PRODUCT/SERVICE]. Include a clear CTA line.', ar:'اكتب 5 خيارات بايو (Bio) احترافية لمنصة [المنصة] لشخص يساعد [الجمهور] على تحقيق [النتيجة] عبر [المنتج/الخدمة]، مع سطر دعوة لاتخاذ إجراء.' },
+      { cat:'social', tEn:'Thread Builder', tAr:'كتابة ثريد تعليمي جذاب', en:'Write a 7-part educational thread breaking down [TOPIC] for beginners. Each post must deliver one clear idea, stay under 260 characters, and transition smoothly to the next.', ar:'اكتب ثريد (سلسلة منشورات) من 7 أجزاء يشرح [الموضوع] للمبتدئين ببساطة. كل جزء يقدّم فكرة واحدة واضحة وينتقل بسلاسة إلى الجزء التالي.' },
+      { cat:'social', tEn:'Smart Comment Replies', tAr:'ردود ذكية تبني علاقة مع المتابعين', en:'Write 5 thoughtful, human replies to this comment on my post about [TOPIC]: "[COMMENT]". Vary between helpful, appreciative, and conversation-continuing tones.', ar:'اكتب 5 ردود ذكية وإنسانية على هذا التعليق حول [الموضوع]: "[التعليق]"، متنوعة بين المفيدة والمشجعة والمحفزة لاستمرار النقاش.' },
+
+      // SALES & CLIENTS (10)
+      { cat:'sales', tEn:'Cold DM / Outreach Message', tAr:'رسالة تواصل باردة عالية الرد', en:'Write a concise, non-pushy cold outreach message (under 75 words) to [PROSPECT ROLE] offering [SOLUTION] to fix [SPECIFIC PAIN]. End with a low-friction question.', ar:'اكتب رسالة تواصل أولى مختصرة وغير مزعجة (أقل من 75 كلمة) إلى [المسمى الوظيفي] تعرض [الحل] لمعالجة [المشكلة المحددة]، واختم بسؤال سهل الإجابة.' },
+      { cat:'sales', tEn:'Follow-Up Without Being Pushy', tAr:'رسالة متابعة لطيفة', en:'Write 3 polite follow-up messages (Day 3, Day 7, Day 14) for a prospect who inquired about [SERVICE] but stopped replying. Add brief value in each message.', ar:'اكتب 3 رسائل متابعة مهذبة (بعد 3 أيام، 7 أيام، 14 يوماً) لعميل سأل عن [الخدمة] ثم توقف عن الرد، مع إضافة قيمة مختصرة في كل رسالة.' },
+      { cat:'sales', tEn:'Client Proposal Writer', tAr:'كتابة عرض سعر احترافي', en:'Draft a winning freelance proposal for [CLIENT PROJECT]. Include summary of understanding, proposed approach, timeline, investment ([PRICE]), deliverables, and clear next step.', ar:'اكتب عرض سعر احترافياً ومقنعاً لمشروع [وصف المشروع]. اشمل فهم المشكلة، خطة التنفيذ، الجدول الزمني، التكلفة ([السعر])، المخرجات، والخطوة التالية للبدء.' },
+      { cat:'sales', tEn:'Handle "Too Expensive" Gracefully', tAr:'الرد على اعتراض "السعر مرتفع"', en:'Give me 4 calm, respectful ways to reply when a prospect says "[PRODUCT/SERVICE] is too expensive". Protect my pricing while explaining ROI or offering a smaller scope.', ar:'أعطني 4 ردود هادئة واحترافية عندما يقول العميل "السعر مرتفع"، تحافظ على قيمة عملي مع توضيح العائد أو اقتراح نطاق أصغر.' },
+      { cat:'sales', tEn:'Discovery Call Questions', tAr:'أسئلة مكالمة اكتشاف العميل', en:'Prepare 10 smart discovery call questions to uncover budget, urgency, goals, and decision-makers for [SERVICE]. Organize from warm-up to closing.', ar:'جهّز 10 أسئلة ذكية لمكالمة التعرف على العميل تكشف الميزانية، مدى الاستعجال، الأهداف، وصاحب القرار بخصوص [الخدمة].' },
+      { cat:'sales', tEn:'Testimonial Request Email', tAr:'طلب تقييم وشهادة عميل', en:'Write a friendly message asking a happy customer who bought [PRODUCT] to share a short testimonial. Include 3 easy guiding questions so replying takes under 2 minutes.', ar:'اكتب رسالة ودية تطلب من عميل سعيد اشترى [المنتج] كتابة رأيه وتقييمه، مع 3 أسئلة توجيهية بسيطة حتى لا يستغرق الرد دقيقتين.' },
+      { cat:'sales', tEn:'Abandoned Cart Recovery', tAr:'استعادة السلة المتروكة', en:'Write 2 short, helpful abandoned-cart emails for [PRODUCT]: Email 1 (2 hours later: helpful reminder), Email 2 (24 hours later: answer objection + optional 10% code [CODE]).', ar:'اكتب رسالتين لاستعادة السلة المتروكة لـ [المنتج]: الأولى بعد ساعتين كتذكير لطيف، والثانية بعد 24 ساعة تجيب عن التساؤلات وتقدّم كود خصم اختياري [الكود].' },
+      { cat:'sales', tEn:'Upsell Offer Message', tAr:'عرض ترقية ما بعد الشراء', en:'Write a post-purchase thank-you message for buyers of [PRODUCT A] that naturally offers [PRODUCT B] as an optional upgrade at a special discount.', ar:'اكتب رسالة شكر بعد الشراء لمشتري [المنتج الأول] تعرض عليهم بلطف ترقية اختيارية إلى [المنتج الثاني] بخصم خاص.' },
+      { cat:'sales', tEn:'Scope Creep Boundary Reply', tAr:'الرد على طلبات خارج الاتفاق', en:'Draft a polite, firm message to a client asking for extra work ([EXTRA TASK]) outside the agreed scope. Confirm willingness to help and quote an add-on fee of [PRICE].', ar:'اكتب رسالة مهذبة وحازمة لعميل طلب عملاً إضافياً ([المهمة الإضافية]) خارج نطاق الاتفاق، تؤكد استعدادك للمساعدة مع عرض تكلفة إضافية [السعر].' },
+      { cat:'sales', tEn:'Refund / Support De-escalation', tAr:'تهدئة عميل غاضب بحرفية', en:'Write a calm, empathetic support reply to an upset customer experiencing [ISSUE]. Acknowledge frustration, explain the immediate fix, and outline next steps clearly.', ar:'اكتب رداً هادئاً ومتعاطفاً لعميل منزعج بسبب [المشكلة]، يقدّر مشاعره، ويشرح الحل الفوري والخطوات القادمة بوضوح.' },
+
+      // PRODUCTIVITY & STUDY (10)
+      { cat:'productivity', tEn:'Executive Email Summarizer', tAr:'تلخيص الرسائل والوثائق', en:'Summarize the text below into: 1-sentence TL;DR, 3 key facts, open questions, and action items with deadlines: [PASTE TEXT].', ar:'لخّص النص التالي في: جملة خلاصة واحدة، 3 حقائق رئيسية، أسئلة مفتوحة، وقائمة مهام مع مواعيدها: [ألصق النص].' },
+      { cat:'productivity', tEn:'Learn Any Skill in 14 Days', tAr:'تعلم أي مهارة في 14 يوماً', en:'Design a 14-day crash learning plan to reach practical competence in [SKILL] spending 45 minutes daily. Include daily focus, free resource ideas, and a mini project to practice.', ar:'صمّم خطة تعلم مكثفة لمدة 14 يوماً لإتقان أساسيات [المهارة] بواقع 45 دقيقة يومياً، تشمل موضوع كل يوم، مصادر مجانية مقترحة، ومشروعاً تطبيقياً صغيراً.' },
+      { cat:'productivity', tEn:'Weekly Priority Planner', tAr:'مخطط الأولويات الأسبوعي', en:'Organize this messy to-do list into Eisenhower quadrants (Do Now, Schedule, Delegate, Drop) and build a realistic focus schedule for Monday–Friday: [LIST].', ar:'رتّب قائمة المهام العشوائية التالية حسب مصفوفة أيزنهاور (نفّذ الآن، جدوِل، فوّض، احذف) وأنشئ جدول تركيز واقعياً للأسبوع: [القائمة].' },
+      { cat:'productivity', tEn:'Explain Like I Am 12', tAr:'تبسيط أي مفهوم معقد', en:'Explain [COMPLEX CONCEPT] in simple, everyday language using a relatable analogy, 1 real-world example, and 3 quick check questions to confirm I understand it.', ar:'اشرح مفهوم [المفهوم المعقد] بلغة بسيطة وواضحة مع تشبيه من الحياة اليومية، مثال عملي واحد، و3 أسئلة سريعة للتأكد من فهمي.' },
+      { cat:'productivity', tEn:'Meeting Notes to Actions', tAr:'تحويل ملاحظات الاجتماع لمهام', en:'Convert these raw meeting notes into a clean summary with: Decisions Made, Action Items (Owner + Due Date), Risks, and Next Meeting Agenda: [NOTES].', ar:'حوّل ملاحظات الاجتماع التالية إلى ملخص منظم يتضمن: القرارات المتخذة، المهام المطلوبة (المسؤول + الموعد)، المخاطر، وجدول أعمال الاجتماع القادم: [الملاحظات].' },
+      { cat:'productivity', tEn:'Prompt Improver Meta-Prompt', tAr:'مطوّر الأوامر الذكي', en:'Improve this prompt so it produces dramatically better, more accurate, and structured output from AI models. Show me the upgraded prompt and explain what you changed: [PROMPT].', ar:'حسّن هذا الأمر (Prompt) ليعطي نتائج أدق وأكثر احترافية من نماذج الذكاء الاصطناعي. اعرض الأمر المطوّر واشرح التعديلات التي أجريتها: [الأمر].' },
+      { cat:'productivity', tEn:'Translate & Localize Naturally', tAr:'ترجمة وتوطين احترافي', en:'Translate the following text from [SOURCE LANG] to [TARGET LANG] so it sounds natural and persuasive to native readers rather than literal. Preserve formatting: [TEXT].', ar:'ترجم النص التالي من [لغة المصدر] إلى [لغة الهدف] بأسلوب طبيعي واحترافي ومقنع للمتحدث الأصلي بعيداً عن الترجمة الحرفية مع الحفاظ على التنسيق: [النص].' },
+      { cat:'productivity', tEn:'Idea Brainstorm Critic', tAr:'ناقد الأفكار البناء', en:'Act as a friendly but honest devil’s advocate. Review my idea: [IDEA]. Point out the 5 weakest assumptions, what could fail first, and how to test it cheaply this week.', ar:'تصرّف كناقد موضوعي وصادق. راجع فكرتي: [الفكرة]. وضّح أضعف 5 افتراضات فيها، وما الذي قد يفشل أولاً، وكيف أختبرها بأقل تكلفة هذا الأسبوع.' },
+      { cat:'productivity', tEn:'Professional Email Polisher', tAr:'صياغة وإصلاح الإيميلات', en:'Rewrite this draft email to sound clear, polite, confident, and concise in a [FORMAL / FRIENDLY] tone. Fix grammar and keep the key ask crystal clear: [EMAIL].', ar:'أعد صياغة مسودة الإيميل التالية لتبدو واضحة ومهذبة وواثقة ومختصرة بنبرة [رسمية / ودية] مع تصحيح الأخطاء اللغوية: [الإيميل].' },
+      { cat:'productivity', tEn:'Deep Focus Routine', tAr:'روتين تركيز عميق', en:'Build a realistic 4-hour daily deep-work routine tailored to a person who [SCHEDULE]. Include breaks, distraction blockers, and an end-of-day shutdown ritual.', ar:'صمّم روتين عمل عميق واقعياً لمدة 4 ساعات يومياً يناسب شخصاً لديه [طبيعة الجدول]، مع فترات راحة وطرق منع المشتتات وطقس إغلاق اليوم.' },
+
+      // E-COMMERCE & LAUNCH (10)
+      { cat:'ecommerce', tEn:'Product Description That Sells', tAr:'وصف منتج يقنع بالشراء', en:'Write an irresistible digital product description for [PRODUCT] on my online store. Include: emotional opening, 5 bullet benefits, "Who it is for", delivery info, and a confident CTA.', ar:'اكتب وصف منتج جذاباً لـ [المنتج الرقمي] في متجري الإلكتروني: افتتاحية مقنعة، 5 فوائد بنقاط، "لمن هذا المنتج؟"، تفاصيل التسليم، ودعوة واضحة للشراء.' },
+      { cat:'ecommerce', tEn:'7-Day Product Launch Plan', tAr:'خطة إطلاق منتج خلال 7 أيام', en:'Create a simple 7-day launch calendar for a new digital product priced at [PRICE]. Outline daily actions across email, social posts, teasers, launch day, and last-call reminder.', ar:'ضع خطة إطلاق بسيطة لمدة 7 أيام لمنتج رقمي جديد بسعر [السعر]، تحدد المهام اليومية من التشويق إلى يوم الإطلاق والتذكير الأخير.' },
+      { cat:'ecommerce', tEn:'Bundle & Value Stack Creator', tAr:'تصميم باقات وعروض مضاعفة', en:'Suggest 3 profitable bundle ideas combining [MAIN PRODUCT] with simple bonus items (checklists, templates, cheat sheets) that increase average order value.', ar:'اقترح 3 أفكار باقات مربحة تجمع [المنتج الرئيسي] مع هدايا إضافية بسيطة (قوائم تحقق، قوالب، ملخصات) لرفع قيمة السلة.' },
+      { cat:'ecommerce', tEn:'International Store Policies', tAr:'سياسات متجر دولي مختصرة', en:'Draft clear, plain-English Terms of Service, Privacy Policy overview, and Digital Refund Policy for an international digital products store named [STORE NAME]. Add a note advising legal review.', ar:'اكتب مسودة واضحة لسياسة الاستخدام، والخصوصية، وسياسة استرجاع المنتجات الرقمية لمتجر دولي باسم [اسم المتجر] مع تنويه بمراجعة مختص قانوني.' },
+      { cat:'ecommerce', tEn:'Global Product Naming', tAr:'تسمية المنتجات بجاذبية عالمية', en:'Generate 15 memorable, easy-to-pronounce English names (with Arabic translations) for a digital product about [TOPIC]. Aim for premium, modern brand appeal.', ar:'ولّد 15 اسماً إنجليزياً مميزاً وسهل النطق (مع ترجمتها العربية) لمنتج رقمي حول [الموضوع] بطابع عصري واحترافي.' },
+      { cat:'ecommerce', tEn:'Promo Code Campaign', tAr:'حملة كود خصم ذكية', en:'Write copy for a 48-hour flash promo for [STORE NAME] using code [CODE] for [DISCOUNT]% off. Give 1 banner line, 1 email, 1 social post, and 1 last-chance reminder.', ar:'اكتب نصوص حملة خصم سريعة لمدة 48 ساعة لمتجر [اسم المتجر] باستخدام الكود [الكود] بخصم [النسبة]%: شريط علوي، إيميل، منشور تواصل، وتذكير أخير.' },
+      { cat:'ecommerce', tEn:'Trust Badge & Guarantee Copy', tAr:'نصوص بناء الثقة في صفحة الدفع', en:'Write 6 short, reassuring micro-copy lines for the checkout page of a digital store accepting Stripe, PayPal, and Crypto (covering instant delivery, privacy, and support).', ar:'اكتب 6 عبارات قصيرة مطمئنة لوضعها بجانب زر الدفع في متجر رقمي يقبل Stripe وPayPal والكريبتو (التسليم الفوري، الخصوصية، والدعم).' },
+      { cat:'ecommerce', tEn:'Customer Onboarding Guide', tAr:'رسالة استقبال المشتري بعد الدفع', en:'Write a warm welcome/delivery page message shown right after a customer buys [PRODUCT]. Thank them, explain how to access/use it in 3 simple steps, and provide support email [EMAIL].', ar:'اكتب رسالة ترحيب وتسليم تظهر مباشرة بعد شراء [المنتج]، تشكر المشتري، وتشرح طريقة الاستخدام في 3 خطوات بسيطة مع بريد الدعم [البريد].' },
+      { cat:'ecommerce', tEn:'Affiliate Partner Pitch', tAr:'دعوة مسوّقين بالعمولة', en:'Draft a short invitation message to recruit content creators as affiliates for [STORE NAME], offering [COMMISSION]% commission per digital sale with instant tracking.', ar:'اكتب رسالة دعوة مختصرة لاستقطاب صناع المحتوى كمسوّقين بالعمولة لمتجر [اسم المتجر] بعمولة [النسبة]% لكل عملية بيع رقمية.' },
+      { cat:'ecommerce', tEn:'Store Conversion Audit', tAr:'قائمة فحص رفع المبيعات', en:'Give me a 12-point practical conversion checklist to audit my digital store before running paid ads or sharing my link globally. Prioritize highest-impact fixes first.', ar:'أعطني قائمة فحص عملية من 12 نقطة لمراجعة متجري الرقمي قبل إطلاق الإعلانات أو مشاركة الرابط عالمياً، مرتبة حسب الأثر الأكبر على المبيعات.' },
+    ];
+
+    let lang = 'en';
+    let activeCat = 'all';
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'العربية' : 'English';
+      document.getElementById('printBtn').textContent = lang === 'en' ? '🖨️ Save / Print PDF' : '🖨️ حفظ / طباعة PDF';
+      document.getElementById('pageTitle').textContent = lang === 'en'
+        ? 'The 2027 AI Prompt Vault: 60 Ready-to-Use Prompts'
+        : 'خزنة أوامر الذكاء الاصطناعي 2027: 60 أمراً جاهزاً للنسخ';
+      document.getElementById('pageSub').textContent = lang === 'en'
+        ? 'Copy-paste battle-tested prompts for ChatGPT, Google Gemini & Claude. Built for freelancers, digital sellers, marketers, and business owners worldwide.'
+        : 'أوامر جاهزة للنسخ واللصق تعمل مع ChatGPT وGoogle Gemini وClaude. مصممة للمستقلين، بائعي المنتجات الرقمية، المسوّقين، وأصحاب الأعمال حول العالم.';
+      document.getElementById('searchBox').placeholder = lang === 'en' ? 'Search prompts...' : 'ابحث في الأوامر...';
+      renderPills();
+      render();
+    }
+
+    function renderPills() {
+      document.getElementById('catPills').innerHTML = Object.keys(CATS).map(k =>
+        `<button class="pill ${activeCat === k ? 'active' : ''}" onclick="activeCat='${k}';renderPills();render()">${CATS[k][lang]}</button>`
+      ).join('');
+    }
+
+    function copyPrompt(idx) {
+      const text = lang === 'en' ? PROMPTS[idx].en : PROMPTS[idx].ar;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => fallback(text));
+      } else fallback(text);
+    }
+    function fallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showCopied();
+    }
+    function showCopied() {
+      const t = document.getElementById('toast');
+      t.textContent = lang === 'en' ? 'Prompt copied! ✓' : 'تم نسخ الأمر! ✓';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function render() {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase().trim();
+      const filtered = PROMPTS.map((p, i) => ({ ...p, i })).filter(p => {
+        if (activeCat !== 'all' && p.cat !== activeCat) return false;
+        if (!q) return true;
+        return [p.tEn, p.tAr, p.en, p.ar, p.cat].some(s => s.toLowerCase().includes(q));
+      });
+      document.getElementById('promptsGrid').innerHTML = filtered.map(p => `
+        <article class="prompt-card">
+          <div class="card-head">
+            <span class="num">#${String(p.i + 1).padStart(2, '0')}</span>
+            <span class="cat-tag">${CATS[p.cat][lang]}</span>
+          </div>
+          <div class="prompt-title">${lang === 'en' ? p.tEn : p.tAr}</div>
+          <div class="prompt-text">${lang === 'en' ? p.en : p.ar}</div>
+          <div class="card-foot">
+            <span class="tip">${lang === 'en' ? 'Works with Gemini • ChatGPT • Claude' : 'يعمل مع Gemini • ChatGPT • Claude'}</span>
+            <button class="btn primary" style="padding:6px 12px;font-size:0.78rem;" onclick="copyPrompt(${p.i})">${lang === 'en' ? 'Copy' : 'نسخ'}</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderPills();
+    render();
+  </script>
+</body>
+</html>
