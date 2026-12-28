@@ -1,0 +1,446 @@
+{
+  "settings": {
+    "storeName": "Oasis",
+    "storeNameAr": "الواحة",
+    "domain": "oasisdigital.store",
+    "siteUrl": "https://oasisdigital.store",
+    "supportEmail": "support@oasisdigital.store",
+    "taglineEn": "Global Digital Products, AI Systems & Engineering Services",
+    "taglineAr": "منتجات رقمية عالمية، أنظمة ذكاء اصطناعي وخدمات هندسية احترافية",
+    "defaultCurrency": "USD",
+    "currencies": {
+      "USD": {
+        "symbol": "$",
+        "rate": 1
+      },
+      "EUR": {
+        "symbol": "€",
+        "rate": 0.92
+      },
+      "GBP": {
+        "symbol": "£",
+        "rate": 0.79
+      }
+    },
+    "promoCodes": {
+      "OASIS10": 0.1,
+      "GLOBAL20": 0.2
+    },
+    "mcp": {
+      "enabled": true,
+      "apiKey": "oasis_mcp_demo_8f4a9c2e1b7d",
+      "requireAuthForOrders": false,
+      "allowPublicRead": true,
+      "protocolVersion": "2025-03-26",
+      "serverName": "oasis-store-mcp",
+      "callsCount": 149
+    },
+    "gateways": [
+      {
+        "id": "stripe",
+        "enabled": true,
+        "mode": "sandbox",
+        "nameEn": "Credit / Debit Cards (Stripe)",
+        "nameAr": "بطاقات بنكية (Stripe - Visa / Mastercard / Apple Pay)",
+        "subtitleEn": "Visa, Mastercard, Amex, Apple Pay & Google Pay",
+        "subtitleAr": "فيزا، ماستركارد، أمريكان إكسبريس، Apple Pay وGoogle Pay",
+        "fee": "0%",
+        "badge": "INSTANT",
+        "configKey": "STRIPE_SECRET_KEY"
+      },
+      {
+        "id": "paypal",
+        "enabled": true,
+        "mode": "sandbox",
+        "nameEn": "PayPal",
+        "nameAr": "باي بال (PayPal)",
+        "subtitleEn": "PayPal Balance, Express Checkout & Buyer Protection",
+        "subtitleAr": "رصيد باي بال، الدفع السريع وحماية المشتري",
+        "fee": "0%",
+        "badge": "GLOBAL",
+        "configKey": "PAYPAL_CLIENT_ID"
+      },
+      {
+        "id": "crypto",
+        "enabled": true,
+        "mode": "sandbox",
+        "nameEn": "Cryptocurrency (USDT / BTC / ETH / USDC)",
+        "nameAr": "العملات الرقمية (كريبتو - USDT / BTC / ETH / USDC)",
+        "subtitleEn": "TRC20, ERC20, Bitcoin & Ethereum instant verification",
+        "subtitleAr": "تحويل فوري عبر شبكات TRC20 وERC20 وبيتكوين وإيثيريوم",
+        "fee": "0%",
+        "badge": "CRYPTO",
+        "configKey": "NOWPAYMENTS_API_KEY",
+        "wallets": {
+          "USDT-TRC20": "TOasis9X4kP2mR7qL8wB3sD6fG1hJ5cE9",
+          "USDT-ERC20": "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+          "BTC": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+          "ETH": "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
+        }
+      },
+      {
+        "id": "bank_wire",
+        "enabled": true,
+        "mode": "manual",
+        "nameEn": "International Bank Wire (SWIFT / SEPA)",
+        "nameAr": "تحويل بنكي دولي (SWIFT / SEPA / IBAN)",
+        "subtitleEn": "Direct wire transfer for business & enterprise orders",
+        "subtitleAr": "تحويل بنكي مباشر للطلبات التجارية والمؤسسات",
+        "fee": "0%",
+        "badge": "SWIFT",
+        "configKey": "BANK_IBAN",
+        "bankDetails": {
+          "accountName": "Oasis Digital LLC",
+          "bankName": "Global Meridian Bank UK",
+          "iban": "GB82WEST12345698765432",
+          "swift": "GMBKGB2LXXX"
+        }
+      },
+      {
+        "id": "wise_payoneer",
+        "enabled": true,
+        "mode": "sandbox",
+        "nameEn": "Wise / Payoneer Business",
+        "nameAr": "وايز / بايونير (Wise & Payoneer)",
+        "subtitleEn": "Low-fee multi-currency cross-border transfers",
+        "subtitleAr": "تحويلات دولية متعددة العملات برسوم منخفضة",
+        "fee": "0%",
+        "badge": "MULTI-FX",
+        "configKey": "WISE_EMAIL"
+      },
+      {
+        "id": "paddle_mor",
+        "enabled": true,
+        "mode": "sandbox",
+        "nameEn": "Paddle / Lemon Squeezy (MoR)",
+        "nameAr": "Paddle / Lemon Squeezy (بوابات تقليدية + ضرائب دولية)",
+        "subtitleEn": "Automated global tax/VAT compliance & invoicing",
+        "subtitleAr": "إدارة آلية للضرائب الدولية (VAT) والفوترة الرسمية",
+        "fee": "0%",
+        "badge": "TAX-OK",
+        "configKey": "PADDLE_API_KEY"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "prod-mcp-blueprint",
+      "sku": "OAS-MCP-001",
+      "category": "ai",
+      "type": "digital",
+      "priceUsd": 129,
+      "originalPriceUsd": 179,
+      "featured": true,
+      "rating": 4.9,
+      "salesCount": 312,
+      "deliveryEn": "Instant Download + GitHub Repo",
+      "deliveryAr": "تحميل فوري + مستودع GitHub",
+      "icon": "🤖",
+      "titleEn": "AI Automation & MCP Blueprint",
+      "titleAr": "حزمة أتمتة الذكاء الاصطناعي وبروتوكول MCP",
+      "descEn": "Production-ready MCP server templates, Gemini/Claude/ChatGPT connector guides, and automated multi-agent workflows.",
+      "descAr": "قوالب خوادم MCP جاهزة للإنتاج مع أدلة ربط Gemini وClaude وChatGPT وسير عمل ذكي مؤتمت بالكامل.",
+      "featuresEn": [
+        "3 ready-to-deploy MCP servers (Node.js & Python)",
+        "Gemini, ChatGPT & Claude config files",
+        "API key security & rate-limit middleware",
+        "Lifetime updates included"
+      ],
+      "featuresAr": [
+        "3 خوادم MCP جاهزة للنشر (Node.js وPython)",
+        "ملفات ربط Gemini وChatGPT وClaude",
+        "حماية مفاتيح API وتحديد معدل الطلبات",
+        "تحديثات مجانية مدى الحياة"
+      ],
+      "downloadUrl": "https://oasisdigital.store/vault/downloads/mcp-blueprint-v2.zip"
+    },
+    {
+      "id": "prod-saas-ui-kit",
+      "sku": "OAS-TPL-002",
+      "category": "templates",
+      "type": "digital",
+      "priceUsd": 79,
+      "originalPriceUsd": 119,
+      "featured": true,
+      "rating": 4.9,
+      "salesCount": 528,
+      "deliveryEn": "Instant Download (Figma + React)",
+      "deliveryAr": "تحميل فوري (Figma + React)",
+      "icon": "🎨",
+      "titleEn": "Global SaaS UI & Admin Kit Pro",
+      "titleAr": "حزمة واجهات SaaS ولوحات التحكم الاحترافية",
+      "descEn": "120+ bilingual (LTR/RTL) dashboard components, checkout flows, analytics charts, and dark/light themes.",
+      "descAr": "أكثر من 120 مكون واجهة ثنائي اللغة (عربي/إنجليزي) مع نماذج دفع وتحليلات وثيم داكن وفاتح.",
+      "featuresEn": [
+        "Figma variables + clean React/HTML code",
+        "Native Arabic RTL & English LTR support",
+        "6 pre-built payment checkout screens",
+        "Commercial license included"
+      ],
+      "featuresAr": [
+        "ملفات Figma متكاملة مع كود React/HTML نظيف",
+        "دعم أصلي للعربية RTL والإنجليزية LTR",
+        "6 شاشات إتمام دفع جاهزة",
+        "رخصة استخدام تجاري كاملة"
+      ],
+      "downloadUrl": "https://oasisdigital.store/vault/downloads/saas-ui-kit-pro.zip"
+    },
+    {
+      "id": "prod-fullstack-dev",
+      "sku": "OAS-SRV-003",
+      "category": "services",
+      "type": "service",
+      "priceUsd": 490,
+      "originalPriceUsd": 650,
+      "featured": true,
+      "rating": 5,
+      "salesCount": 84,
+      "deliveryEn": "Delivered in 5–7 Business Days",
+      "deliveryAr": "التسليم خلال 5–7 أيام عمل",
+      "icon": "⚡",
+      "titleEn": "Full-Stack Web Store & API Build",
+      "titleAr": "خدمة بناء متجر إلكتروني متكامل وواجهة API",
+      "descEn": "Custom bilingual e-commerce platform with multi-gateway payment integration, admin panel, and cloud deployment.",
+      "descAr": "تصميم وبناء متجر إلكتروني مخصص ثنائي اللغة مع ربط بوابات الدفع الدولية ولوحة تحكم ونشر سحابي.",
+      "featuresEn": [
+        "Custom responsive storefront (AR/EN)",
+        "Stripe, PayPal & Crypto integration",
+        "Admin dashboard & analytics",
+        "30 days post-launch support"
+      ],
+      "featuresAr": [
+        "واجهة متجر مخصصة متجاوبة (عربي/إنجليزي)",
+        "ربط Stripe وPayPal والكريبتو",
+        "لوحة تحكم وتحليلات مبيعات",
+        "دعم فني لمدة 30 يوماً بعد الإطلاق"
+      ],
+      "downloadUrl": "https://oasisdigital.store/onboarding/fullstack-brief"
+    },
+    {
+      "id": "prod-custom-mcp",
+      "sku": "OAS-SRV-004",
+      "category": "ai",
+      "type": "service",
+      "priceUsd": 350,
+      "originalPriceUsd": 450,
+      "featured": false,
+      "rating": 5,
+      "salesCount": 61,
+      "deliveryEn": "Delivered in 3–5 Business Days",
+      "deliveryAr": "التسليم خلال 3–5 أيام عمل",
+      "icon": "🔌",
+      "titleEn": "Custom MCP Server Integration",
+      "titleAr": "خدمة بناء وربط خادم MCP مخصص",
+      "descEn": "Connect your existing store, CRM, or SaaS directly to Google Gemini, ChatGPT, and Claude via secure remote MCP.",
+      "descAr": "ربط متجرك أو نظامك الحالي مباشرة بـ Google Gemini وChatGPT وClaude عبر خادم MCP بعيد وآمن.",
+      "featuresEn": [
+        "Streamable HTTP & SSE MCP endpoints",
+        "Custom tool schemas & OpenAPI export",
+        "OAuth/Bearer token authentication",
+        "Live testing & handover documentation"
+      ],
+      "featuresAr": [
+        "نقاط اتصال MCP عبر HTTP وSSE",
+        "تعريف الأدوات وتصدير مخطط OpenAPI",
+        "حماية عبر مفاتيح Bearer / OAuth",
+        "اختبار مباشر وتوثيق كامل"
+      ],
+      "downloadUrl": "https://oasisdigital.store/onboarding/mcp-integration"
+    },
+    {
+      "id": "prod-brand-identity",
+      "sku": "OAS-SRV-005",
+      "category": "services",
+      "type": "service",
+      "priceUsd": 290,
+      "originalPriceUsd": 380,
+      "featured": false,
+      "rating": 4.8,
+      "salesCount": 119,
+      "deliveryEn": "Delivered in 4 Business Days",
+      "deliveryAr": "التسليم خلال 4 أيام عمل",
+      "icon": "💎",
+      "titleEn": "Global Brand Identity & Pitch Deck",
+      "titleAr": "خدمة هوية بصرية عالمية وعرض استثماري",
+      "descEn": "Logo system, color palette, typography pairing (AR/EN), social kit, and a 15-slide investor-ready pitch deck.",
+      "descAr": "تصميم شعار متكامل، لوحة ألوان، خطوط عربية وإنجليزية، حزمة سوشيال ميديا وعرض تقديمي من 15 شريحة.",
+      "featuresEn": [
+        "Primary & monochrome vector logos",
+        "Brand guidelines PDF (AR & EN)",
+        "15-slide editable Pitch Deck",
+        "Unlimited minor revisions"
+      ],
+      "featuresAr": [
+        "شعارات Vector بأكثر من صيغة وأسلوب",
+        "دليل الهوية البصرية PDF (عربي/إنجليزي)",
+        "عرض تقديمي قابل للتعديل (15 شريحة)",
+        "تعديلات مرنة حتى الاعتماد"
+      ],
+      "downloadUrl": "https://oasisdigital.store/onboarding/brand-brief"
+    },
+    {
+      "id": "prod-growth-playbook",
+      "sku": "OAS-DIG-006",
+      "category": "digital",
+      "type": "digital",
+      "priceUsd": 39,
+      "originalPriceUsd": 59,
+      "featured": false,
+      "rating": 4.7,
+      "salesCount": 890,
+      "deliveryEn": "Instant Download (PDF + Notion)",
+      "deliveryAr": "تحميل فوري (PDF + Notion)",
+      "icon": "📘",
+      "titleEn": "Digital Commerce Growth Playbook",
+      "titleAr": "دليل نمو التجارة الرقمية العالمية 2026",
+      "descEn": "Actionable 160-page guide covering international pricing, cross-border payments, SEO, and AI acquisition channels.",
+      "descAr": "دليل عملي من 160 صفحة يشرح التسعير الدولي، الدفع العابر للحدود، السيو، وقنوات التسويق بالذكاء الاصطناعي.",
+      "featuresEn": [
+        "160 pages PDF in English & Arabic",
+        "Notion launch checklist & templates",
+        "Stripe/PayPal/Crypto setup checklist",
+        "High-converting email sequences"
+      ],
+      "featuresAr": [
+        "160 صفحة PDF باللغتين العربية والإنجليزية",
+        "قوالب Notion وخطة إطلاق عملية",
+        "قائمة إعداد بوابات الدفع الدولية",
+        "نماذج رسائل تسويقية عالية التحويل"
+      ],
+      "downloadUrl": "https://oasisdigital.store/vault/downloads/growth-playbook-2026.zip"
+    },
+    {
+      "id": "prod-landing-bundle",
+      "sku": "OAS-TPL-007",
+      "category": "templates",
+      "type": "digital",
+      "priceUsd": 59,
+      "originalPriceUsd": 89,
+      "featured": false,
+      "rating": 4.8,
+      "salesCount": 405,
+      "deliveryEn": "Instant Download (HTML / Next.js)",
+      "deliveryAr": "تحميل فوري (HTML / Next.js)",
+      "icon": "🚀",
+      "titleEn": "High-Converting Landing Page Bundle",
+      "titleAr": "حزمة صفحات الهبوط عالية التحويل",
+      "descEn": "10 conversion-tested landing pages built for digital products, AI tools, agencies, and SaaS launches.",
+      "descAr": "10 صفحات هبوط مصممة لرفع المبيعات ومناسبة للمنتجات الرقمية وأدوات الذكاء الاصطناعي والوكالات.",
+      "featuresEn": [
+        "10 responsive AR/EN landing pages",
+        "Lighthouse 95+ performance score",
+        "Built-in pricing tables & FAQ blocks",
+        "Easy deployment to Vercel or Netlify"
+      ],
+      "featuresAr": [
+        "10 صفحات هبوط متجاوبة (عربي/إنجليزي)",
+        "أداء وسرعة تحميل عالية (+95)",
+        "جداول أسعار وأسئلة شائعة جاهزة",
+        "نشر سهل على Vercel أو Netlify"
+      ],
+      "downloadUrl": "https://oasisdigital.store/vault/downloads/landing-bundle-v1.zip"
+    },
+    {
+      "id": "prod-arch-audit",
+      "sku": "OAS-SRV-008",
+      "category": "services",
+      "type": "service",
+      "priceUsd": 149,
+      "originalPriceUsd": 199,
+      "featured": false,
+      "rating": 4.9,
+      "salesCount": 147,
+      "deliveryEn": "60-Min Session + Written Report",
+      "deliveryAr": "جلسة استشارية 60 دقيقة + تقرير مكتوب",
+      "icon": "🧭",
+      "titleEn": "Global Payments & Cloud Audit",
+      "titleAr": "استشارة ومراجعة بوابات الدفع والبنية السحابية",
+      "descEn": "1-on-1 architecture review covering payment gateway redundancy, crypto compliance, security, and scaling.",
+      "descAr": "جلسة مراجعة متخصصة لتأمين وتنويع بوابات الدفع، وتكامل الكريبتو، والحماية، وتوسعة المتجر دولياً.",
+      "featuresEn": [
+        "60-min live video consultation",
+        "Written action plan & risk checklist",
+        "Multi-gateway fallback strategy",
+        "7-day email follow-up included"
+      ],
+      "featuresAr": [
+        "جلسة فيديو مباشرة لمدة 60 دقيقة",
+        "خطة عمل مكتوبة وقائمة مراجعة مخاطر",
+        "استراتيجية بدائل بوابات الدفع",
+        "متابعة عبر البريد لمدة 7 أيام"
+      ],
+      "downloadUrl": "https://oasisdigital.store/onboarding/architecture-audit"
+    }
+  ],
+  "orders": [
+    {
+      "id": "OAS-84920",
+      "customerName": "Elena Rostova",
+      "customerEmail": "elena@cloudmetrics.io",
+      "currency": "USD",
+      "subtotal": 208,
+      "discount": 0,
+      "total": 208,
+      "paymentMethod": "stripe",
+      "status": "delivered",
+      "createdAt": "2026-12-25T14:22:00Z",
+      "licenseKey": "OAS-PRO-8492-ELENA-99A1",
+      "items": [
+        {
+          "id": "prod-mcp-blueprint",
+          "titleEn": "AI Automation & MCP Blueprint",
+          "qty": 1,
+          "priceUsd": 129
+        },
+        {
+          "id": "prod-saas-ui-kit",
+          "titleEn": "Global SaaS UI & Admin Kit Pro",
+          "qty": 1,
+          "priceUsd": 79
+        }
+      ]
+    },
+    {
+      "id": "OAS-84919",
+      "customerName": "Marcus Lindqvist",
+      "customerEmail": "marcus@nordicops.se",
+      "currency": "EUR",
+      "subtotal": 350,
+      "discount": 35,
+      "total": 289.8,
+      "paymentMethod": "crypto",
+      "status": "paid",
+      "createdAt": "2026-12-24T19:05:00Z",
+      "licenseKey": "OAS-SRV-8491-MARC-7C4E",
+      "items": [
+        {
+          "id": "prod-custom-mcp",
+          "titleEn": "Custom MCP Server Integration",
+          "qty": 1,
+          "priceUsd": 350
+        }
+      ]
+    },
+    {
+      "id": "OAS-84918",
+      "customerName": "Tariq Al-Mansoor",
+      "customerEmail": "tariq@apexdigital.ae",
+      "currency": "USD",
+      "subtotal": 490,
+      "discount": 0,
+      "total": 490,
+      "paymentMethod": "paypal",
+      "status": "delivered",
+      "createdAt": "2026-12-23T11:40:00Z",
+      "licenseKey": "OAS-SRV-8491-TARQ-2B1F",
+      "items": [
+        {
+          "id": "prod-fullstack-dev",
+          "titleEn": "Full-Stack Web Store & API Build",
+          "qty": 1,
+          "priceUsd": 490
+        }
+      ]
+    }
+  ]
+}
