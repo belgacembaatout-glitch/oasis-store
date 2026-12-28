@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oasis-store-v1';
+const CACHE_NAME = 'oasis-store-v2';
 const STATIC_ASSETS = ['/', '/logo-oasis.svg', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
