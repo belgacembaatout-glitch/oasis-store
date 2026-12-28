@@ -124,6 +124,27 @@
   },
   "products": [
     {
+      "id": "prod-prompt-vault-2027",
+      "sku": "OAS-PRO-000",
+      "category": "ai",
+      "type": "digital",
+      "priceUsd": 19,
+      "originalPriceUsd": 29,
+      "featured": true,
+      "rating": 5.0,
+      "salesCount": 0,
+      "deliveryEn": "Instant Download (Interactive + PDF Print)",
+      "deliveryAr": "تحميل فوري (تفاعلي + قابل للطباعة PDF)",
+      "icon": "🔥",
+      "titleEn": "2027 AI Prompt Vault (60 Bilingual Prompts)",
+      "titleAr": "خزنة أوامر الذكاء الاصطناعي 2027 (60 أمراً جاهزاً)",
+      "descEn": "Ready-to-sell digital product! 60 copy-paste prompts for ChatGPT, Gemini & Claude in English & Arabic across Business, Marketing, Sales, Social Media & E-Commerce.",
+      "descAr": "منتجك الرقمي الحقيقي الجاهز للبيع! 60 أمراً جاهزاً للنسخ تعمل مع ChatGPT وGemini وClaude بالعربية والإنجليزية للأعمال والتسويق والمبيعات والمحتوى والمتاجر.",
+      "featuresEn": ["60 ready-to-use bilingual prompts (EN & AR)", "Searchable interactive web vault + Print-to-PDF", "Works with ChatGPT, Google Gemini & Claude", "1-click Copy button & commercial buyer license"],
+      "featuresAr": ["60 أمراً عملياً جاهزاً (عربي وإنجليزي)", "ملف تفاعلي قابل للبحث والطباعة بصيغة PDF", "يعمل مع ChatGPT وGoogle Gemini وClaude", "زر نسخ بنقرة واحدة مع رخصة استخدام تجاري"],
+      "downloadUrl": "/vault/oasis-ai-prompt-vault-2027.html"
+    },
+    {
       "id": "prod-mcp-blueprint",
       "sku": "OAS-MCP-001",
       "category": "ai",
