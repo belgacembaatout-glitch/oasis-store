@@ -1,0 +1,19 @@
+{
+  "name": "Oasis — الواحة",
+  "short_name": "Oasis",
+  "description": "Global Digital Products & Services Store with Multi-Gateway Payments & MCP",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050a12",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/logo-oasis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
