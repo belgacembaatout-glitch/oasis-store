@@ -1,0 +1,30 @@
+{
+  "name": "oasis-store",
+  "version": "1.0.0",
+  "description": "Oasis (الواحة) — Bilingual (AR/EN) International Digital Products & Services Store with Multi-Gateway Payments & MCP Server for Gemini, ChatGPT, and Claude",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "oasis",
+    "ecommerce",
+    "digital-products",
+    "mcp",
+    "model-context-protocol",
+    "gemini",
+    "chatgpt",
+    "claude",
+    "stripe",
+    "paypal",
+    "crypto",
+    "bilingual",
+    "arabic",
+    "rtl"
+  ],
+  "license": "MIT"
+}
