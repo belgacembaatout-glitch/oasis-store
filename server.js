@@ -769,9 +769,13 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { settings: store.settings, stats: computeStats(store) });
     }
 
-    // Static assets
+    // Static assets & downloadable digital products
     if (pathname === '/logo-oasis.svg' || pathname === '/manifest.json' || pathname === '/sw.js') {
       if (serveStatic(res, path.join(PUBLIC_DIR, pathname.slice(1)))) return;
+    }
+    if (pathname.startsWith('/vault/')) {
+      const safeName = path.basename(pathname);
+      if (serveStatic(res, path.join(PUBLIC_DIR, 'vault', safeName))) return;
     }
 
     // Default SPA fallback -> public/index.html
