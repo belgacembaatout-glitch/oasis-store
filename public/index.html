@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oasis | الواحة — Global Digital Products & Services Store</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Oasis" />
+  <link rel="icon" type="image/svg+xml" href="/logo-oasis.svg" />
+  <link rel="apple-touch-icon" href="/logo-oasis.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050a12;
+      --bg-elevated: #0b1322;
+      --card: rgba(15, 24, 42, 0.86);
+      --card-solid: #0f182a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(52, 211, 153, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --cyan: #06b6d4;
+      --cyan-light: #67e8f9;
+      --indigo: #6366f1;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(16, 185, 129, 0.14), transparent 65%),
+        radial-gradient(800px 500px at 10% 0%, rgba(6, 182, 212, 0.13), transparent 60%),
+        radial-gradient(700px 500px at 50% 100%, rgba(245, 158, 11, 0.06), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 10, 18, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 74px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 18px rgba(16, 185, 129, 0.25));
+    }
+    .brand-text strong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+    }
+    .brand-domain {
+      font-size: 0.72rem;
+      color: var(--emerald-light);
+      font-weight: 600;
+      direction: ltr;
+      display: inline-block;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 24, 42, 0.9);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+      color: #fff;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      background: rgba(15, 24, 42, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn:hover { border-color: var(--emerald-light); }
+    select.pill-btn { outline: none; }
+    .cart-btn {
+      background: linear-gradient(135deg, #059669, #0891b2);
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.25);
+    }
+    .cart-btn:hover { filter: brightness(1.08); }
+    .cart-badge {
+      background: rgba(5, 10, 18, 0.7);
+      color: var(--emerald-light);
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    /* Mode Banner */
+    .status-strip {
+      background: rgba(16, 185, 129, 0.08);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.18);
+      font-size: 0.79rem;
+      color: #a7f3d0;
+      padding: 6px 0;
+    }
+    .status-strip-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-light);
+      box-shadow: 0 0 8px var(--emerald-light);
+      margin-inline-end: 6px;
+    }
+
+    /* Views */
+    .view { display: none; padding: 28px 0 64px; }
+    .view.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 36px;
+      background:
+        radial-gradient(500px 260px at 80% 10%, rgba(16, 185, 129, 0.16), transparent 70%),
+        radial-gradient(450px 260px at 15% 85%, rgba(6, 182, 212, 0.14), transparent 70%),
+        linear-gradient(160deg, rgba(15, 24, 42, 0.96), rgba(7, 13, 24, 0.98));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 20px; }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: var(--emerald-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.3vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399, #67e8f9, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 620px;
+      margin-bottom: 22px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #03151a;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-secondary {
+      background: rgba(15, 24, 42, 0.85);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--cyan-light); }
+
+    .hero-panel {
+      background: rgba(5, 10, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .hero-stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mini-stat {
+      background: rgba(15, 24, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .mini-stat span { display: block; color: var(--text-muted); font-size: 0.74rem; }
+    .mini-stat strong { font-size: 1.15rem; font-weight: 800; color: #fff; }
+
+    .gateway-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-weight: 600;
+      direction: ltr;
+    }
+    .chip.emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    .chip.cyan { background: rgba(6, 182, 212, 0.14); border-color: rgba(6, 182, 212, 0.35); color: #67e8f9; }
+    .chip.amber { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+
+    /* Filters */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 15px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald-light);
+      color: #fff;
+    }
+    .search-input {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      min-width: 240px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan-light); }
+
+    /* Product Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(52, 211, 153, 0.4);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+    .prod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .prod-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.18));
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+    }
+    .prod-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .prod-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .prod-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .prod-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .price-main {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--emerald-light);
+      direction: ltr;
+    }
+    .price-old {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-inline-start: 6px;
+      direction: ltr;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(15, 24, 42, 0.9);
+      color: var(--text);
+    }
+    .btn-sm.primary {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      border: none;
+      color: #03151a;
+    }
+    .btn-sm.danger {
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+
+    /* Section Header */
+    .section-head {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* MCP Hub */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .endpoint-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .endpoint-box {
+      background: rgba(5, 10, 18, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .endpoint-box label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--cyan-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 24, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      direction: ltr;
+    }
+    .copy-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      overflow-wrap: anywhere;
+    }
+    pre.code-block {
+      background: #030710;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      color: #a7f3d0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.5;
+      max-height: 320px;
+    }
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .subtab {
+      background: rgba(5, 10, 18, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .subtab.active {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: var(--cyan-light);
+      color: #fff;
+    }
+
+    /* Admin */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .kpi-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-card strong {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      direction: ltr;
+      display: inline-block;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: middle;
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: rgba(5, 10, 18, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--emerald-light); }
+
+    /* Modal & Drawer */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 14, 0.75);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      inset-inline-end: 16px;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .gateway-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(5, 10, 18, 0.6);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .gateway-option.selected {
+      border-color: var(--emerald-light);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      inset-inline-start: 22px;
+      background: #0b2421;
+      border: 1px solid var(--emerald-light);
+      color: #d1fae5;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 120;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Status Strip -->
+  <div class="status-strip">
+    <div class="container status-strip-inner">
+      <div><span class="dot"></span><span id="stripText">متجر دولي للمنتجات الرقمية والخدمات • الدفع العالمي متاح عبر 6 بوابات</span></div>
+      <div id="connectionBadge" class="chip emerald">MCP Ready • oasisdigital.store</div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" onclick="switchView('store')">
+        <!-- Bespoke Oasis SVG Logo -->
+        <svg class="brand-logo" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-label="Oasis Logo">
+          <defs>
+            <linearGradient id="oBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#059669"/>
+              <stop offset="55%" stop-color="#0891B2"/>
+              <stop offset="100%" stop-color="#1E3A8A"/>
+            </linearGradient>
+            <linearGradient id="oSun" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+            <linearGradient id="oWater" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#67E8F9"/>
+              <stop offset="100%" stop-color="#34D399"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="54" height="54" rx="16" fill="url(#oBg)" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
+          <circle cx="30" cy="24" r="9" fill="url(#oSun)" opacity="0.95"/>
+          <path d="M30 39 C30 31 28 24 27 19" stroke="#062229" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+          <path d="M27 20 C22 17 17 18 14 22 C18 21 22 21 27 22" fill="#062229"/>
+          <path d="M27 20 C32 16 37 16 41 19 C36 19 32 20 27 22" fill="#062229"/>
+          <path d="M27 19 C23 14 19 13 15 15 C20 15 23 17 27 20" fill="#ECFDF5" opacity="0.92"/>
+          <path d="M27 19 C31 13 36 12 40 13 C35 14 31 16 27 20" fill="#ECFDF5" opacity="0.92"/>
+          <path d="M11 40 Q20 35 30 39 Q40 43 49 38" stroke="url(#oWater)" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <path d="M15 46 Q25 42 35 45 Q42 47 46 44" stroke="#A7F3D0" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.82"/>
+        </svg>
+        <div class="brand-text">
+          <strong>Oasis <span id="brandSub" style="font-size:0.82rem;color:#34d399;font-weight:700;">الواحة</span></strong>
+          <span class="brand-domain" id="navDomain">oasisdigital.store</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="store" onclick="switchView('store')">🛍️ <span data-i18n="navStore">المتجر</span></button>
+        <button class="nav-tab" data-view="mcp" onclick="switchView('mcp')">🔌 <span data-i18n="navMcp">موصلات MCP</span></button>
+        <button class="nav-tab" data-view="admin" onclick="switchView('admin')">⚙️ <span data-i18n="navAdmin">لوحة التحكم</span></button>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="currencySelect" class="pill-btn" onchange="changeCurrency(this.value)" aria-label="Currency">
+          <option value="USD">USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+        </select>
+        <button class="pill-btn" onclick="toggleLang()" id="langToggle">EN</button>
+        <button class="cart-btn" onclick="openCart()">
+          <span>🛒 <span data-i18n="cart">السلة</span></span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== STORE VIEW ==================== -->
+    <section id="view-store" class="view active">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">🌴 <span data-i18n="heroBadge">Oasis Global Marketplace • تسليم رقمي فوري</span></div>
+          <h1 id="heroTitle">واحتك العالمية للمنتجات الرقمية و<span class="gradient-text">خدمات الذكاء الاصطناعي</span></h1>
+          <p data-i18n="heroDesc">متجر دولي متكامل ومستقل بالكامل لبيع المنتجات الرقمية والخدمات، يدعم Stripe وPayPal والكريبتو والتحويل البنكي الدولي، ومربوط مباشرة عبر MCP بـ Google Gemini وChatGPT وClaude.</p>
+          <div class="hero-cta">
+            <button class="btn-primary" onclick="document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})">🚀 <span data-i18n="browseBtn">تصفح المنتجات</span></button>
+            <button class="btn-secondary" onclick="switchView('mcp')">🔌 <span data-i18n="connectAiBtn">ربط Gemini / Claude / ChatGPT</span></button>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-stat-row">
+            <div class="mini-stat"><span data-i18n="statProducts">المنتجات والخدمات</span><strong id="heroProdCount">8</strong></div>
+            <div class="mini-stat"><span data-i18n="statGateways">بوابات الدفع النشطة</span><strong id="heroGwCount">6</strong></div>
+          </div>
+          <div class="hero-stat-row">
+            <div class="mini-stat"><span data-i18n="statMarkets">الأسواق المستهدفة</span><strong data-i18n="statGlobal">دولي 100%</strong></div>
+            <div class="mini-stat"><span data-i18n="statMcp">بروتوكول MCP</span><strong style="color:#67e8f9">LIVE v1</strong></div>
+          </div>
+          <div>
+            <div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:6px;" data-i18n="supportedPayments">طرق الدفع الدولية المدعومة:</div>
+            <div class="gateway-chips">
+              <span class="chip emerald">Stripe</span>
+              <span class="chip cyan">PayPal</span>
+              <span class="chip amber">USDT / BTC / ETH</span>
+              <span class="chip">SWIFT / SEPA</span>
+              <span class="chip">Wise / Payoneer</span>
+              <span class="chip">Paddle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="catalogSection" class="toolbar">
+        <div class="filter-pills" id="categoryFilters"></div>
+        <input id="searchInput" class="search-input" type="search" oninput="renderProducts()" placeholder="ابحث عن منتج أو خدمة..." />
+      </div>
+
+      <div class="grid-3" id="productsGrid"></div>
+    </section>
+
+    <!-- ==================== MCP HUB VIEW ==================== -->
+    <section id="view-mcp" class="view">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="mcpTitle">مركز موصلات MCP والذكاء الاصطناعي</h2>
+          <p data-i18n="mcpSubtitle">اربط متجر Oasis مباشرة بـ Google Gemini وClaude وChatGPT عبر روابط MCP القياسية.</p>
+        </div>
+        <span class="chip cyan" id="mcpStatusPill">Protocol 2025-03-26 • JSON-RPC 2.0</span>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:6px;" data-i18n="mcpEndpointsTitle">روابط الاتصال (MCP Endpoints)</h3>
+        <p style="font-size:0.84rem;color:var(--text-muted);" data-i18n="mcpEndpointsHint">انسخ الرابط المناسب وألصقه في إعدادات موصل MCP داخل Gemini أو Claude أو ChatGPT.</p>
+        <div class="endpoint-grid" id="mcpEndpoints"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:12px;" data-i18n="mcpConfigTitle">إعدادات الربط الجاهزة لكل منصة</h3>
+        <div class="subtabs">
+          <button class="subtab active" data-mcp-tab="gemini" onclick="selectMcpTab('gemini')">✨ Google Gemini</button>
+          <button class="subtab" data-mcp-tab="claude" onclick="selectMcpTab('claude')">🟣 Claude</button>
+          <button class="subtab" data-mcp-tab="chatgpt" onclick="selectMcpTab('chatgpt')">🟢 ChatGPT</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+          <span id="mcpTabLabel" style="font-size:0.84rem;color:var(--emerald-light);font-weight:700;"></span>
+          <button class="btn-sm primary" onclick="copyText(document.getElementById('mcpConfigCode').textContent)">📋 <span data-i18n="copyConfig">نسخ الإعدادات</span></button>
+        </div>
+        <pre id="mcpConfigCode" class="code-block"></pre>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h3 data-i18n="mcpPlaygroundTitle">مختبر اختبار أدوات MCP المباشر</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);" data-i18n="mcpPlaygroundHint">نفّذ طلب JSON-RPC 2.0 حقيقي لاختبار أدوات المتجر قبل ربطها بالنماذج.</p>
+          </div>
+          <span class="chip emerald" id="mcpCallsBadge">Calls: 148</span>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field">
+            <label data-i18n="selectTool">الأداة (MCP Tool)</label>
+            <select id="mcpToolSelect" onchange="updateMcpToolArgs()">
+              <option value="list_products">list_products</option>
+              <option value="search_catalog">search_catalog</option>
+              <option value="get_product">get_product</option>
+              <option value="list_payment_methods">list_payment_methods</option>
+              <option value="get_store_stats">get_store_stats</option>
+              <option value="get_order_status">get_order_status</option>
+              <option value="create_order">create_order</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="toolArgs">المعاملات (JSON Arguments)</label>
+            <input id="mcpArgsInput" type="text" value='{"category":"ai"}' dir="ltr" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="runMcpPlayground()">▶ <span data-i18n="runTool">تنفيذ الأداة (tools/call)</span></button>
+        <div style="margin-top:14px;">
+          <pre id="mcpOutput" class="code-block">// اضغط "تنفيذ الأداة" لعرض استجابة JSON-RPC 2.0...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN VIEW ==================== -->
+    <section id="view-admin" class="view">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="adminTitle">لوحة تحكم متجر Oasis</h2>
+          <p data-i18n="adminSubtitle">إدارة المنتجات، الطلبات، بوابات الدفع الدولية، النطاق، ومفاتيح أمان MCP.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="adminKpis"></div>
+
+      <div class="subtabs">
+        <button class="subtab active" data-admin-tab="products" onclick="selectAdminTab('products')">📦 <span data-i18n="tabProducts">المنتجات</span></button>
+        <button class="subtab" data-admin-tab="orders" onclick="selectAdminTab('orders')">🧾 <span data-i18n="tabOrders">الطلبات</span></button>
+        <button class="subtab" data-admin-tab="gateways" onclick="selectAdminTab('gateways')">💳 <span data-i18n="tabGateways">بوابات الدفع</span></button>
+        <button class="subtab" data-admin-tab="settings" onclick="selectAdminTab('settings')">🌐 <span data-i18n="tabDomainMcp">النطاق وأمان MCP</span></button>
+      </div>
+
+      <!-- Admin: Products -->
+      <div id="admin-products" class="panel">
+        <h3 style="margin-bottom:14px;" data-i18n="addProductTitle">إضافة منتج رقمي أو خدمة جديدة</h3>
+        <form onsubmit="addProduct(event)" style="margin-bottom:22px;">
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="field"><label data-i18n="labelTitleAr">العنوان (عربي)</label><input id="newTitleAr" required placeholder="مثال: قالب متجر احترافي" /></div>
+            <div class="field"><label data-i18n="labelTitleEn">Title (English)</label><input id="newTitleEn" required placeholder="e.g. Pro Store Template" dir="ltr" /></div>
+            <div class="field"><label data-i18n="labelPrice">السعر (USD)</label><input id="newPrice" type="number" min="1" required value="99" /></div>
+            <div class="field">
+              <label data-i18n="labelCat">التصنيف</label>
+              <select id="newCategory">
+                <option value="ai">AI & MCP</option>
+                <option value="templates">Templates</option>
+                <option value="digital">Digital Products</option>
+                <option value="services">Services</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="labelType">النوع</label>
+              <select id="newType">
+                <option value="digital">Digital (Instant)</option>
+                <option value="service">Service</option>
+              </select>
+            </div>
+            <div class="field"><label data-i18n="labelIcon">الأيقونة</label><input id="newIcon" value="✨" /></div>
+          </div>
+          <button class="btn-primary" type="submit">＋ <span data-i18n="saveProduct">إضافة للمتجر</span></button>
+        </form>
+        <div class="table-wrap" id="adminProductsTable"></div>
+      </div>
+
+      <!-- Admin: Orders -->
+      <div id="admin-orders" class="panel" style="display:none;">
+        <h3 style="margin-bottom:14px;" data-i18n="ordersListTitle">الطلبات الدولية</h3>
+        <div class="table-wrap" id="adminOrdersTable"></div>
+      </div>
+
+      <!-- Admin: Gateways -->
+      <div id="admin-gateways" class="panel" style="display:none;">
+        <h3 style="margin-bottom:6px;" data-i18n="gatewaysTitle">إدارة بوابات الدفع الدولية</h3>
+        <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:16px;" data-i18n="gatewaysHint">يمكنك تفعيل أو تعطيل أي بوابة هنا. أضف المفاتيح الحقيقية بأمان داخل متغيرات البيئة (.env) في الاستضافة.</p>
+        <div class="grid-3" id="adminGatewaysGrid"></div>
+      </div>
+
+      <!-- Admin: Domain & MCP Security -->
+      <div id="admin-settings" class="panel" style="display:none;">
+        <h3 style="margin-bottom:14px;" data-i18n="domainMcpTitle">إعدادات النطاق (Domain) ومفتاح MCP</h3>
+        <div class="form-grid" style="margin-bottom:16px;">
+          <div class="field">
+            <label data-i18n="labelDomain">النطاق (Custom Domain)</label>
+            <input id="domainInput" type="text" dir="ltr" placeholder="oasisdigital.store" />
+          </div>
+          <div class="field">
+            <label data-i18n="labelMcpKey">مفتاح MCP API Key (Bearer)</label>
+            <input id="mcpKeyInput" type="text" dir="ltr" readonly />
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="saveDomain()">💾 <span data-i18n="saveDomain">حفظ النطاق</span></button>
+          <button class="btn-secondary" onclick="rotateMcpKey()">🔄 <span data-i18n="rotateKey">تدوير مفتاح MCP</span></button>
+          <button class="btn-secondary" onclick="toggleMcpEnabled()" id="toggleMcpBtn">⚡ MCP: ON</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div class="overlay" id="productModal" onclick="if(event.target===this) closeModal('productModal')">
+    <div class="modal" id="productModalBody"></div>
+  </div>
+
+  <!-- Cart & Multi-Gateway Checkout Modal -->
+  <div class="overlay" id="cartModal" onclick="if(event.target===this) closeModal('cartModal')">
+    <div class="modal" id="cartModalBody"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Oasis (الواحة)</strong> — <span id="footerDomain" style="direction:ltr;display:inline-block;">oasisdigital.store</span></div>
+      <div data-i18n="footerNote">منتجات رقمية وخدمات للسوق الدولي • دعم Stripe, PayPal, Crypto & MCP</div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // Default Seed State (Works 100% standalone OR synced with /api/*)
+    // ============================================================
+    const DEFAULT_STATE = {
+      settings: {
+        storeName: 'Oasis',
+        storeNameAr: 'الواحة',
+        domain: 'oasisdigital.store',
+        siteUrl: 'https://oasisdigital.store',
+        currencies: {
+          USD: { symbol: '$', rate: 1 },
+          EUR: { symbol: '€', rate: 0.92 },
+          GBP: { symbol: '£', rate: 0.79 },
+        },
+        promoCodes: { OASIS10: 0.1, GLOBAL20: 0.2 },
+        mcp: {
+          enabled: true,
+          apiKey: 'oasis_mcp_demo_8f4a9c2e1b7d',
+          protocolVersion: '2025-03-26',
+          serverName: 'oasis-store-mcp',
+          callsCount: 148,
+        },
+        gateways: [
+          { id: 'stripe', enabled: true, mode: 'sandbox', nameEn: 'Credit / Debit Cards (Stripe)', nameAr: 'بطاقات بنكية (Stripe - Visa / Mastercard / Apple Pay)', subtitleEn: 'Visa, Mastercard, Amex, Apple Pay & Google Pay', subtitleAr: 'فيزا، ماستركارد، أمريكان إكسبريس، Apple Pay وGoogle Pay', badge: 'INSTANT', configKey: 'STRIPE_SECRET_KEY' },
+          { id: 'paypal', enabled: true, mode: 'sandbox', nameEn: 'PayPal', nameAr: 'باي بال (PayPal)', subtitleEn: 'PayPal Balance, Express Checkout & Buyer Protection', subtitleAr: 'رصيد باي بال، الدفع السريع وحماية المشتري', badge: 'GLOBAL', configKey: 'PAYPAL_CLIENT_ID' },
+          { id: 'crypto', enabled: true, mode: 'sandbox', nameEn: 'Cryptocurrency (USDT / BTC / ETH / USDC)', nameAr: 'العملات الرقمية (كريبتو - USDT / BTC / ETH / USDC)', subtitleEn: 'TRC20, ERC20, Bitcoin & Ethereum instant verification', subtitleAr: 'تحويل فوري عبر شبكات TRC20 وERC20 وبيتكوين وإيثيريوم', badge: 'CRYPTO', configKey: 'NOWPAYMENTS_API_KEY', wallets: { 'USDT-TRC20': 'TOasis9X4kP2mR7qL8wB3sD6fG1hJ5cE9', 'USDT-ERC20': '0x742d35Cc6634C0532925a3b844Bc454e4438f44e', BTC: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh', ETH: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e' } },
+          { id: 'bank_wire', enabled: true, mode: 'manual', nameEn: 'International Bank Wire (SWIFT / SEPA)', nameAr: 'تحويل بنكي دولي (SWIFT / SEPA / IBAN)', subtitleEn: 'Direct wire transfer for business & enterprise orders', subtitleAr: 'تحويل بنكي مباشر للطلبات التجارية والمؤسسات', badge: 'SWIFT', configKey: 'BANK_IBAN', bankDetails: { accountName: 'Oasis Digital LLC', bankName: 'Global Meridian Bank UK', iban: 'GB82WEST12345698765432', swift: 'GMBKGB2LXXX' } },
+          { id: 'wise_payoneer', enabled: true, mode: 'sandbox', nameEn: 'Wise / Payoneer Business', nameAr: 'وايز / بايونير (Wise & Payoneer)', subtitleEn: 'Low-fee multi-currency cross-border transfers', subtitleAr: 'تحويلات دولية متعددة العملات برسوم منخفضة', badge: 'MULTI-FX', configKey: 'WISE_EMAIL' },
+          { id: 'paddle_mor', enabled: true, mode: 'sandbox', nameEn: 'Paddle / Lemon Squeezy (MoR)', nameAr: 'Paddle / Lemon Squeezy (ضرائب دولية VAT)', subtitleEn: 'Automated global tax/VAT compliance & invoicing', subtitleAr: 'إدارة آلية للضرائب الدولية (VAT) والفوترة الرسمية', badge: 'TAX-OK', configKey: 'PADDLE_API_KEY' },
+        ],
+      },
+      products: [
+        { id: 'prod-mcp-blueprint', sku: 'OAS-MCP-001', category: 'ai', type: 'digital', priceUsd: 129, originalPriceUsd: 179, rating: 4.9, salesCount: 312, icon: '🤖', titleEn: 'AI Automation & MCP Blueprint', titleAr: 'حزمة أتمتة الذكاء الاصطناعي وبروتوكول MCP', descEn: 'Production-ready MCP server templates, Gemini/Claude/ChatGPT connector guides, and automated multi-agent workflows.', descAr: 'قوالب خوادم MCP جاهزة للإنتاج مع أدلة ربط Gemini وClaude وChatGPT وسير عمل ذكي مؤتمت بالكامل.', deliveryEn: 'Instant Download + GitHub Repo', deliveryAr: 'تحميل فوري + مستودع GitHub', featuresEn: ['3 ready-to-deploy MCP servers (Node.js & Python)', 'Gemini, ChatGPT & Claude config files', 'API key security middleware', 'Lifetime updates'], featuresAr: ['3 خوادم MCP جاهزة للنشر', 'ملفات ربط Gemini وChatGPT وClaude', 'حماية مفاتيح API وتحديد معدل الطلبات', 'تحديثات مجانية مدى الحياة'], downloadUrl: 'https://oasisdigital.store/vault/downloads/mcp-blueprint-v2.zip' },
+        { id: 'prod-saas-ui-kit', sku: 'OAS-TPL-002', category: 'templates', type: 'digital', priceUsd: 79, originalPriceUsd: 119, rating: 4.9, salesCount: 528, icon: '🎨', titleEn: 'Global SaaS UI & Admin Kit Pro', titleAr: 'حزمة واجهات SaaS ولوحات التحكم الاحترافية', descEn: '120+ bilingual (LTR/RTL) dashboard components, checkout flows, analytics charts, and dark/light themes.', descAr: 'أكثر من 120 مكون واجهة ثنائي اللغة (عربي/إنجليزي) مع نماذج دفع وتحليلات وثيم داكن وفاتح.', deliveryEn: 'Instant Download (Figma + React)', deliveryAr: 'تحميل فوري (Figma + React)', featuresEn: ['Figma variables + clean React/HTML code', 'Native Arabic RTL & English LTR support', '6 payment checkout screens', 'Commercial license'], featuresAr: ['ملفات Figma وكود React/HTML نظيف', 'دعم أصلي للعربية RTL والإنجليزية LTR', '6 شاشات إتمام دفع جاهزة', 'رخصة استخدام تجاري كاملة'], downloadUrl: 'https://oasisdigital.store/vault/downloads/saas-ui-kit-pro.zip' },
+        { id: 'prod-fullstack-dev', sku: 'OAS-SRV-003', category: 'services', type: 'service', priceUsd: 490, originalPriceUsd: 650, rating: 5.0, salesCount: 84, icon: '⚡', titleEn: 'Full-Stack Web Store & API Build', titleAr: 'خدمة بناء متجر إلكتروني متكامل وواجهة API', descEn: 'Custom bilingual e-commerce platform with multi-gateway payment integration, admin panel, and cloud deployment.', descAr: 'تصميم وبناء متجر إلكتروني مخصص ثنائي اللغة مع ربط بوابات الدفع الدولية ولوحة تحكم ونشر سحابي.', deliveryEn: '5–7 Business Days', deliveryAr: '5–7 أيام عمل', featuresEn: ['Custom responsive storefront (AR/EN)', 'Stripe, PayPal & Crypto integration', 'Admin dashboard & analytics', '30 days support'], featuresAr: ['واجهة متجر متجاوبة (عربي/إنجليزي)', 'ربط Stripe وPayPal والكريبتو', 'لوحة تحكم وتحليلات مبيعات', 'دعم فني 30 يوماً بعد الإطلاق'], downloadUrl: 'https://oasisdigital.store/onboarding/fullstack-brief' },
+        { id: 'prod-custom-mcp', sku: 'OAS-SRV-004', category: 'ai', type: 'service', priceUsd: 350, originalPriceUsd: 450, rating: 5.0, salesCount: 61, icon: '🔌', titleEn: 'Custom MCP Server Integration', titleAr: 'خدمة بناء وربط خادم MCP مخصص', descEn: 'Connect your existing store, CRM, or SaaS directly to Google Gemini, ChatGPT, and Claude via secure remote MCP.', descAr: 'ربط متجرك أو نظامك الحالي مباشرة بـ Google Gemini وChatGPT وClaude عبر خادم MCP بعيد وآمن.', deliveryEn: '3–5 Business Days', deliveryAr: '3–5 أيام عمل', featuresEn: ['Streamable HTTP & SSE MCP endpoints', 'Custom tool schemas & OpenAPI export', 'Bearer/OAuth authentication', 'Handover docs'], featuresAr: ['نقاط اتصال MCP عبر HTTP وSSE', 'تعريف الأدوات وتصدير OpenAPI', 'حماية Bearer / OAuth', 'توثيق وتسليم كامل'], downloadUrl: 'https://oasisdigital.store/onboarding/mcp-integration' },
+        { id: 'prod-brand-identity', sku: 'OAS-SRV-005', category: 'services', type: 'service', priceUsd: 290, originalPriceUsd: 380, rating: 4.8, salesCount: 119, icon: '💎', titleEn: 'Global Brand Identity & Pitch Deck', titleAr: 'خدمة هوية بصرية عالمية وعرض استثماري', descEn: 'Logo system, color palette, typography pairing (AR/EN), social kit, and a 15-slide investor-ready pitch deck.', descAr: 'تصميم شعار متكامل، لوحة ألوان، خطوط عربية وإنجليزية، حزمة سوشيال ميديا وعرض تقديمي من 15 شريحة.', deliveryEn: '4 Business Days', deliveryAr: '4 أيام عمل', featuresEn: ['Vector logos & monochrome versions', 'Brand guidelines PDF', '15-slide editable Pitch Deck', 'Minor revisions included'], featuresAr: ['شعارات Vector بأكثر من صيغة', 'دليل الهوية البصرية PDF', 'عرض تقديمي قابل للتعديل (15 شريحة)', 'تعديلات مرنة'], downloadUrl: 'https://oasisdigital.store/onboarding/brand-brief' },
+        { id: 'prod-growth-playbook', sku: 'OAS-DIG-006', category: 'digital', type: 'digital', priceUsd: 39, originalPriceUsd: 59, rating: 4.7, salesCount: 890, icon: '📘', titleEn: 'Digital Commerce Growth Playbook', titleAr: 'دليل نمو التجارة الرقمية العالمية 2026', descEn: 'Actionable 160-page guide covering international pricing, cross-border payments, SEO, and AI acquisition channels.', descAr: 'دليل عملي من 160 صفحة يشرح التسعير الدولي، الدفع العابر للحدود، السيو، وقنوات التسويق بالذكاء الاصطناعي.', deliveryEn: 'Instant Download (PDF + Notion)', deliveryAr: 'تحميل فوري (PDF + Notion)', featuresEn: ['160 pages PDF (AR/EN)', 'Notion launch templates', 'Payment gateway checklist', 'Email sequences'], featuresAr: ['160 صفحة PDF (عربي/إنجليزي)', 'قوالب Notion عملية', 'قائمة إعداد بوابات الدفع', 'نماذج رسائل تسويقية'], downloadUrl: 'https://oasisdigital.store/vault/downloads/growth-playbook-2026.zip' },
+        { id: 'prod-landing-bundle', sku: 'OAS-TPL-007', category: 'templates', type: 'digital', priceUsd: 59, originalPriceUsd: 89, rating: 4.8, salesCount: 405, icon: '🚀', titleEn: 'High-Converting Landing Page Bundle', titleAr: 'حزمة صفحات الهبوط عالية التحويل', descEn: '10 conversion-tested landing pages built for digital products, AI tools, agencies, and SaaS launches.', descAr: '10 صفحات هبوط مصممة لرفع المبيعات ومناسبة للمنتجات الرقمية وأدوات الذكاء الاصطناعي والوكالات.', deliveryEn: 'Instant Download (HTML / Next.js)', deliveryAr: 'تحميل فوري (HTML / Next.js)', featuresEn: ['10 responsive AR/EN pages', 'Lighthouse 95+ speed', 'Pricing & FAQ blocks', 'Easy Vercel deploy'], featuresAr: ['10 صفحات متجاوبة (عربي/إنجليزي)', 'سرعة عالية (+95)', 'جداول أسعار وأسئلة شائعة', 'نشر سهل على Vercel'], downloadUrl: 'https://oasisdigital.store/vault/downloads/landing-bundle-v1.zip' },
+        { id: 'prod-arch-audit', sku: 'OAS-SRV-008', category: 'services', type: 'service', priceUsd: 149, originalPriceUsd: 199, rating: 4.9, salesCount: 147, icon: '🧭', titleEn: 'Global Payments & Cloud Audit', titleAr: 'استشارة ومراجعة بوابات الدفع والبنية السحابية', descEn: '1-on-1 architecture review covering payment gateway redundancy, crypto compliance, security, and scaling.', descAr: 'جلسة مراجعة متخصصة لتأمين وتنويع بوابات الدفع، وتكامل الكريبتو، والحماية، وتوسعة المتجر دولياً.', deliveryEn: '60-Min Session + Report', deliveryAr: 'جلسة 60 دقيقة + تقرير', featuresEn: ['60-min video session', 'Written action plan', 'Multi-gateway fallback design', '7-day email follow-up'], featuresAr: ['جلسة فيديو 60 دقيقة', 'خطة عمل مكتوبة', 'استراتيجية بدائل بوابات الدفع', 'متابعة بريدية 7 أيام'], downloadUrl: 'https://oasisdigital.store/onboarding/architecture-audit' },
+      ],
+      orders: [
+        { id: 'OAS-84920', customerName: 'Elena Rostova', customerEmail: 'elena@cloudmetrics.io', currency: 'USD', subtotal: 208, discount: 0, total: 208, paymentMethod: 'stripe', status: 'delivered', createdAt: '2026-12-25T14:22:00Z', licenseKey: 'OAS-PRO-8492-ELENA-99A1', items: [{ id: 'prod-mcp-blueprint', titleEn: 'AI Automation & MCP Blueprint', qty: 1, priceUsd: 129 }, { id: 'prod-saas-ui-kit', titleEn: 'Global SaaS UI & Admin Kit Pro', qty: 1, priceUsd: 79 }] },
+        { id: 'OAS-84919', customerName: 'Marcus Lindqvist', customerEmail: 'marcus@nordicops.se', currency: 'EUR', subtotal: 350, discount: 35, total: 289.8, paymentMethod: 'crypto', status: 'paid', createdAt: '2026-12-24T19:05:00Z', licenseKey: 'OAS-SRV-8491-MARC-7C4E', items: [{ id: 'prod-custom-mcp', titleEn: 'Custom MCP Server Integration', qty: 1, priceUsd: 350 }] },
+        { id: 'OAS-84918', customerName: 'Tariq Al-Mansoor', customerEmail: 'tariq@apexdigital.ae', currency: 'USD', subtotal: 490, discount: 0, total: 490, paymentMethod: 'paypal', status: 'delivered', createdAt: '2026-12-23T11:40:00Z', licenseKey: 'OAS-SRV-8491-TARQ-2B1F', items: [{ id: 'prod-fullstack-dev', titleEn: 'Full-Stack Web Store & API Build', qty: 1, priceUsd: 490 }] },
+      ],
+    };
+
+    const I18N = {
+      ar: {
+        navStore: 'المتجر', navMcp: 'موصلات MCP', navAdmin: 'لوحة التحكم', cart: 'السلة',
+        strip: 'متجر Oasis الدولي للمنتجات الرقمية والخدمات • الدفع العالمي متاح عبر 6 بوابات',
+        heroBadge: 'Oasis Global Marketplace • تسليم رقمي فوري',
+        heroTitle: 'واحتك العالمية للمنتجات الرقمية و<span class="gradient-text">خدمات الذكاء الاصطناعي</span>',
+        heroDesc: 'متجر دولي متكامل ومستقل بالكامل لبيع المنتجات الرقمية والخدمات، يدعم Stripe وPayPal والكريبتو والتحويل البنكي الدولي، ومربوط مباشرة عبر MCP بـ Google Gemini وChatGPT وClaude.',
+        browseBtn: 'تصفح المنتجات', connectAiBtn: 'ربط Gemini / Claude / ChatGPT',
+        statProducts: 'المنتجات والخدمات', statGateways: 'بوابات الدفع النشطة', statMarkets: 'الأسواق المستهدفة', statGlobal: 'دولي 100%', statMcp: 'بروتوكول MCP',
+        supportedPayments: 'طرق الدفع الدولية المدعومة:',
+        searchPh: 'ابحث عن منتج أو خدمة...',
+        all: 'الكل', ai: 'AI & MCP', templates: 'قوالب وتصميم', digital: 'منتجات رقمية', services: 'خدمات احترافية',
+        details: 'التفاصيل', addCart: 'أضف للسلة', digitalType: 'رقمي فوري', serviceType: 'خدمة دولية',
+        mcpTitle: 'مركز موصلات MCP والذكاء الاصطناعي', mcpSubtitle: 'اربط متجر Oasis مباشرة بـ Google Gemini وClaude وChatGPT عبر روابط MCP القياسية.',
+        mcpEndpointsTitle: 'روابط الاتصال (MCP Endpoints)', mcpEndpointsHint: 'انسخ الرابط المناسب وألصقه في إعدادات موصل MCP داخل Gemini أو Claude أو ChatGPT.',
+        mcpConfigTitle: 'إعدادات الربط الجاهزة لكل منصة', copyConfig: 'نسخ الإعدادات',
+        mcpPlaygroundTitle: 'مختبر اختبار أدوات MCP المباشر', mcpPlaygroundHint: 'نفّذ طلب JSON-RPC 2.0 حقيقي لاختبار أدوات المتجر قبل ربطها بالنماذج.',
+        selectTool: 'الأداة (MCP Tool)', toolArgs: 'المعاملات (JSON Arguments)', runTool: 'تنفيذ الأداة (tools/call)',
+        adminTitle: 'لوحة تحكم متجر Oasis', adminSubtitle: 'إدارة المنتجات، الطلبات، بوابات الدفع الدولية، النطاق، ومفاتيح أمان MCP.',
+        tabProducts: 'المنتجات', tabOrders: 'الطلبات', tabGateways: 'بوابات الدفع', tabDomainMcp: 'النطاق وأمان MCP',
+        addProductTitle: 'إضافة منتج رقمي أو خدمة جديدة', labelTitleAr: 'العنوان (عربي)', labelTitleEn: 'Title (English)',
+        labelPrice: 'السعر (USD)', labelCat: 'التصنيف', labelType: 'النوع', labelIcon: 'الأيقونة', saveProduct: 'إضافة للمتجر',
+        ordersListTitle: 'الطلبات الدولية', gatewaysTitle: 'إدارة بوابات الدفع الدولية',
+        gatewaysHint: 'يمكنك تفعيل أو تعطيل أي بوابة هنا. أضف المفاتيح الحقيقية بأمان داخل متغيرات البيئة (.env) في الاستضافة.',
+        domainMcpTitle: 'إعدادات النطاق (Domain) ومفتاح MCP', labelDomain: 'النطاق (Custom Domain)', labelMcpKey: 'مفتاح MCP API Key (Bearer)',
+        saveDomain: 'حفظ النطاق', rotateKey: 'تدوير مفتاح MCP',
+        footerNote: 'منتجات رقمية وخدمات للسوق الدولي • دعم Stripe, PayPal, Crypto & MCP',
+        copied: 'تم النسخ إلى الحافظة ✓', addedCart: 'تمت إضافة المنتج إلى السلة ✓',
+      },
+      en: {
+        navStore: 'Store', navMcp: 'MCP Hub', navAdmin: 'Admin', cart: 'Cart',
+        strip: 'Oasis Global Digital Products & Services Store • 6 International Payment Gateways Active',
+        heroBadge: 'Oasis Global Marketplace • Instant Digital Delivery',
+        heroTitle: 'Your Global Oasis for Digital Products & <span class="gradient-text">AI Services</span>',
+        heroDesc: 'An independent international store for digital goods & services with Stripe, PayPal, Crypto, Bank Wire, Wise & Paddle — connected natively to Google Gemini, ChatGPT, and Claude via MCP.',
+        browseBtn: 'Browse Catalog', connectAiBtn: 'Connect Gemini / Claude / ChatGPT',
+        statProducts: 'Products & Services', statGateways: 'Active Gateways', statMarkets: 'Target Market', statGlobal: '100% Global', statMcp: 'MCP Protocol',
+        supportedPayments: 'Supported International Payments:',
+        searchPh: 'Search products or services...',
+        all: 'All', ai: 'AI & MCP', templates: 'Templates', digital: 'Digital Products', services: 'Services',
+        details: 'Details', addCart: 'Add to Cart', digitalType: 'Instant Digital', serviceType: 'Global Service',
+        mcpTitle: 'MCP & AI Connectors Hub', mcpSubtitle: 'Connect your Oasis store directly to Google Gemini, Claude, and ChatGPT using standard MCP endpoints.',
+        mcpEndpointsTitle: 'Live Connection Endpoints', mcpEndpointsHint: 'Copy the endpoint URL below and paste it into your MCP client configuration.',
+        mcpConfigTitle: 'Ready-to-Copy Platform Configs', copyConfig: 'Copy Config',
+        mcpPlaygroundTitle: 'Interactive MCP Tool Playground', mcpPlaygroundHint: 'Run a real JSON-RPC 2.0 request to test store tools before linking AI models.',
+        selectTool: 'MCP Tool', toolArgs: 'JSON Arguments', runTool: 'Run Tool (tools/call)',
+        adminTitle: 'Oasis Admin Dashboard', adminSubtitle: 'Manage catalog, orders, international payment gateways, domain, and MCP API keys.',
+        tabProducts: 'Products', tabOrders: 'Orders', tabGateways: 'Payment Gateways', tabDomainMcp: 'Domain & MCP Security',
+        addProductTitle: 'Add New Digital Product or Service', labelTitleAr: 'Arabic Title', labelTitleEn: 'Title (English)',
+        labelPrice: 'Price (USD)', labelCat: 'Category', labelType: 'Type', labelIcon: 'Icon', saveProduct: 'Add to Store',
+        ordersListTitle: 'International Orders', gatewaysTitle: 'Payment Gateways Configuration',
+        gatewaysHint: 'Toggle gateways on/off here. Store live credentials securely in your hosting .env variables.',
+        domainMcpTitle: 'Domain & MCP Security Settings', labelDomain: 'Custom Domain', labelMcpKey: 'MCP API Key (Bearer)',
+        saveDomain: 'Save Domain', rotateKey: 'Rotate MCP Key',
+        footerNote: 'Global Digital Products & Services • Powered by Stripe, PayPal, Crypto & MCP',
+        copied: 'Copied to clipboard ✓', addedCart: 'Added to cart ✓',
+      },
+    };
+
+    let state = structuredClone(DEFAULT_STATE);
+    let liveBackend = false;
+    let lang = 'ar';
+    let currency = 'USD';
+    let activeCategory = 'all';
+    let activeMcpTab = 'gemini';
+    let cart = [];
+    let selectedGateway = 'stripe';
+    let selectedCryptoNet = 'USDT-TRC20';
+    let promoCode = '';
+
+    function t(key) { return (I18N[lang] && I18N[lang][key]) || key; }
+
+    function formatPrice(usdAmount) {
+      const cur = state.settings.currencies[currency] || { symbol: '$', rate: 1 };
+      const val = Math.round(usdAmount * cur.rate * 100) / 100;
+      return `${cur.symbol}${val % 1 === 0 ? val.toFixed(0) : val.toFixed(2)}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(t('copied'))).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(t('copied'));
+    }
+
+    function getBaseUrl() {
+      if (liveBackend) return window.location.origin;
+      return `https://${state.settings.domain || 'oasisdigital.store'}`;
+    }
+
+    async function bootstrap() {
+      try {
+        if (window.location.protocol.startsWith('http')) {
+          const res = await fetch('/api/store', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            state.settings = data.settings;
+            state.products = data.products;
+            state.orders = data.orders;
+            liveBackend = true;
+          }
+        }
+      } catch (_) {
+        liveBackend = false;
+      }
+      renderAll();
+    }
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
+      renderAll();
+    }
+
+    function changeCurrency(val) {
+      currency = val;
+      renderProducts();
+      renderAdmin();
+    }
+
+    function switchView(view) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
+      document.getElementById(`view-${view}`).classList.add('active');
+      document.querySelector(`.nav-tab[data-view="${view}"]`).classList.add('active');
+      if (view === 'mcp') renderMcpHub();
+      if (view === 'admin') renderAdmin();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyI18n() {
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.getElementById('heroTitle').innerHTML = t('heroTitle');
+      document.getElementById('stripText').textContent = t('strip');
+      document.getElementById('searchInput').placeholder = t('searchPh');
+      document.getElementById('navDomain').textContent = state.settings.domain;
+      document.getElementById('footerDomain').textContent = state.settings.domain;
+      document.getElementById('connectionBadge').textContent = liveBackend
+        ? `LIVE API & MCP • ${state.settings.domain}`
+        : `Interactive Preview • ${state.settings.domain}`;
+      document.getElementById('heroProdCount').textContent = state.products.length;
+      document.getElementById('heroGwCount').textContent = state.settings.gateways.filter((g) => g.enabled).length;
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function renderCategories() {
+      const cats = ['all', 'ai', 'templates', 'digital', 'services'];
+      document.getElementById('categoryFilters').innerHTML = cats
+        .map((c) => `<button class="filter-pill ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">${t(c)}</button>`)
+        .join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = state.products.filter((p) => {
+        if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+        if (!q) return true;
+        return [p.titleEn, p.titleAr, p.descEn, p.descAr, p.sku, p.category].some((f) => (f || '').toLowerCase().includes(q));
+      });
+      const grid = document.getElementById('productsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">${lang === 'ar' ? 'لا توجد نتائج مطابقة.' : 'No matching products found.'}</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((p) => `
+        <article class="card">
+          <div class="prod-top">
+            <div class="prod-icon">${p.icon || '✨'}</div>
+            <span class="chip ${p.type === 'digital' ? 'emerald' : 'cyan'}">${p.type === 'digital' ? t('digitalType') : t('serviceType')}</span>
+          </div>
+          <div class="prod-title">${lang === 'ar' ? p.titleAr : p.titleEn}</div>
+          <p class="prod-desc">${lang === 'ar' ? p.descAr : p.descEn}</p>
+          <div class="prod-meta">
+            <span>🚚 ${lang === 'ar' ? p.deliveryAr : p.deliveryEn}</span>
+            <span>⭐ ${p.rating} (${p.salesCount || 0})</span>
+          </div>
+          <div class="prod-price-row">
+            <div>
+              <span class="price-main">${formatPrice(p.priceUsd)}</span>
+              ${p.originalPriceUsd > p.priceUsd ? `<span class="price-old">${formatPrice(p.originalPriceUsd)}</span>` : ''}
+            </div>
+            <div class="card-actions">
+              <button class="btn-sm" onclick="openProduct('${p.id}')">${t('details')}</button>
+              <button class="btn-sm primary" onclick="addToCart('${p.id}')">${t('addCart')}</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProduct(id) {
+      const p = state.products.find((x) => x.id === id);
+      if (!p) return;
+      const features = (lang === 'ar' ? p.featuresAr : p.featuresEn) || [];
+      document.getElementById('productModalBody').innerHTML = `
+        <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+          <div class="prod-icon" style="width:62px;height:62px;font-size:1.9rem;">${p.icon || '✨'}</div>
+          <div>
+            <span class="chip cyan">${p.sku}</span>
+            <h2 style="font-size:1.3rem;margin-top:4px;">${lang === 'ar' ? p.titleAr : p.titleEn}</h2>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);margin-bottom:16px;">${lang === 'ar' ? p.descAr : p.descEn}</p>
+        <ul style="list-style:none;display:grid;gap:8px;margin-bottom:20px;">
+          ${features.map((f) => `<li style="padding:8px 12px;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);font-size:0.86rem;">✓ ${f}</li>`).join('')}
+        </ul>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:16px;">
+          <div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${lang === 'ar' ? p.deliveryAr : p.deliveryEn}</div>
+            <span class="price-main" style="font-size:1.6rem;">${formatPrice(p.priceUsd)}</span>
+          </div>
+          <button class="btn-primary" onclick="addToCart('${p.id}'); closeModal('productModal'); openCart();">🛒 ${lang === 'ar' ? 'شراء الآن' : 'Buy Now'}</button>
+        </div>
+      `;
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function addToCart(id) {
+      const existing = cart.find((c) => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      applyI18n();
+      showToast(t('addedCart'));
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find((c) => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((c) => c.id !== id);
+      applyI18n();
+      renderCartModal();
+    }
+
+    function openCart() {
+      renderCartModal();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function getCartTotals() {
+      const subtotalUsd = cart.reduce((sum, item) => {
+        const p = state.products.find((x) => x.id === item.id);
+        return sum + (p ? p.priceUsd * item.qty : 0);
+      }, 0);
+      const discRate = state.settings.promoCodes[(promoCode || '').toUpperCase().trim()] || 0;
+      const discountUsd = Math.round(subtotalUsd * discRate * 100) / 100;
+      return { subtotalUsd, discountUsd, totalUsd: Math.max(0, subtotalUsd - discountUsd), discRate };
+    }
+
+    function renderCartModal() {
+      const body = document.getElementById('cartModalBody');
+      if (cart.length === 0) {
+        body.innerHTML = `
+          <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
+          <div style="text-align:center;padding:30px 10px;">
+            <div style="font-size:2.5rem;margin-bottom:8px;">🛒</div>
+            <h3>${lang === 'ar' ? 'السلة فارغة حالياً' : 'Your cart is empty'}</h3>
+            <p style="color:var(--text-muted);font-size:0.86rem;margin-top:6px;">${lang === 'ar' ? 'أضف منتجات رقمية أو خدمات للمتابعة إلى الدفع الدولي.' : 'Add digital products or services to proceed to checkout.'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const totals = getCartTotals();
+      const activeGateways = state.settings.gateways.filter((g) => g.enabled);
+      if (!activeGateways.find((g) => g.id === selectedGateway) && activeGateways[0]) {
+        selectedGateway = activeGateways[0].id;
+      }
+      const gw = activeGateways.find((g) => g.id === selectedGateway);
+
+      let extraHtml = '';
+      if (gw && gw.id === 'crypto') {
+        const wallets = gw.wallets || {};
+        extraHtml = `
+          <div class="panel" style="margin:10px 0 0;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--amber);font-weight:700;margin-bottom:8px;">${lang === 'ar' ? 'اختر شبكة العملة الرقمية:' : 'Select Crypto Network:'}</div>
+            <div class="subtabs" style="margin-bottom:8px;">
+              ${Object.keys(wallets).map((net) => `<button type="button" class="subtab ${selectedCryptoNet === net ? 'active' : ''}" onclick="selectedCryptoNet='${net}';renderCartModal()">${net}</button>`).join('')}
+            </div>
+            <div class="copy-row"><code>${wallets[selectedCryptoNet] || ''}</code><button type="button" class="btn-sm" onclick="copyText('${wallets[selectedCryptoNet] || ''}')">📋</button></div>
+          </div>
+        `;
+      } else if (gw && gw.id === 'bank_wire' && gw.bankDetails) {
+        const b = gw.bankDetails;
+        extraHtml = `
+          <div class="panel" style="margin:10px 0 0;padding:12px;font-size:0.8rem;display:grid;gap:6px;">
+            <div><strong>Account:</strong> ${b.accountName} (${b.bankName})</div>
+            <div class="copy-row"><code>IBAN: ${b.iban}</code><button type="button" class="btn-sm" onclick="copyText('${b.iban}')">📋</button></div>
+            <div class="copy-row"><code>SWIFT: ${b.swift}</code><button type="button" class="btn-sm" onclick="copyText('${b.swift}')">📋</button></div>
+          </div>
+        `;
+      } else if (gw && gw.id === 'stripe') {
+        extraHtml = `
+          <div class="panel" style="margin:10px 0 0;padding:12px;">
+            <div style="font-size:0.78rem;color:var(--emerald-light);margin-bottom:8px;">🔒 ${lang === 'ar' ? 'وضع التجربة (Sandbox) — جاهز لربط مفتاح Stripe الحي' : 'Sandbox Preview — Ready for live Stripe keys'}</div>
+            <div class="form-grid">
+              <div class="field"><label>Card Number</label><input dir="ltr" value="4242 •••• •••• 4242" /></div>
+              <div class="field"><label>MM / YY • CVC</label><input dir="ltr" value="12/28 • 424" /></div>
+            </div>
+          </div>
+        `;
+      } else if (gw && gw.id === 'paypal') {
+        extraHtml = `<div class="panel" style="margin:10px 0 0;padding:12px;font-size:0.82rem;color:#67e8f9;">🅿️ ${lang === 'ar' ? 'سيتم تحويلك إلى PayPal Express Checkout لإتمام الدفع بأمان (وضع Sandbox).' : 'You will be directed to PayPal Express Checkout (Sandbox mode).'}</div>`;
+      }
+
+      body.innerHTML = `
+        <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
+        <h2 style="font-size:1.3rem;margin-bottom:14px;">🛒 ${lang === 'ar' ? 'سلة التسوق وإتمام الطلب الدولي' : 'Cart & International Checkout'}</h2>
+        <div style="display:grid;gap:8px;margin-bottom:14px;">
+          ${cart.map((item) => {
+            const p = state.products.find((x) => x.id === item.id);
+            if (!p) return '';
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(5,10,18,0.55);">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem;">${p.icon} ${lang === 'ar' ? p.titleAr : p.titleEn}</div>
+                  <div style="font-size:0.78rem;color:var(--emerald-light);direction:ltr;display:inline-block;">${formatPrice(p.priceUsd)}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button class="btn-sm" onclick="updateQty('${p.id}', -1)">−</button>
+                  <strong style="min-width:20px;text-align:center;">${item.qty}</strong>
+                  <button class="btn-sm" onclick="updateQty('${p.id}', 1)">+</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input id="promoInput" class="search-input" style="min-width:0;flex:1;" value="${promoCode}" placeholder="${lang === 'ar' ? 'كود خصم (جرب OASIS10)' : 'Promo code (try OASIS10)'}" dir="ltr" />
+          <button class="btn-sm" onclick="promoCode=document.getElementById('promoInput').value;renderCartModal()">${lang === 'ar' ? 'تطبيق' : 'Apply'}</button>
+        </div>
+
+        <form onsubmit="submitOrder(event)">
+          <div class="form-grid" style="margin-bottom:14px;">
+            <div class="field"><label>${lang === 'ar' ? 'الاسم الكامل' : 'Full Name'}</label><input id="buyerName" required placeholder="Alex Morgan" /></div>
+            <div class="field"><label>${lang === 'ar' ? 'البريد الإلكتروني للتسليم الرقمي' : 'Email for Digital Delivery'}</label><input id="buyerEmail" type="email" required placeholder="alex@company.com" dir="ltr" /></div>
+          </div>
+
+          <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;">${lang === 'ar' ? 'اختر بوابة الدفع الدولية:' : 'Select Payment Gateway:'}</div>
+          <div style="display:grid;gap:8px;margin-bottom:12px;">
+            ${activeGateways.map((g) => `
+              <div class="gateway-option ${selectedGateway === g.id ? 'selected' : ''}" onclick="selectedGateway='${g.id}';renderCartModal()">
+                <div>
+                  <div style="font-weight:700;font-size:0.88rem;">${lang === 'ar' ? g.nameAr : g.nameEn}</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);">${lang === 'ar' ? g.subtitleAr : g.subtitleEn}</div>
+                </div>
+                <span class="chip ${g.id === 'crypto' ? 'amber' : 'emerald'}">${g.badge}</span>
+              </div>
+            `).join('')}
+          </div>
+          ${extraHtml}
+
+          <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              ${totals.discountUsd > 0 ? `<div style="font-size:0.78rem;color:var(--emerald-light);">Discount (${totals.discRate * 100}%): -${formatPrice(totals.discountUsd)}</div>` : ''}
+              <div style="font-size:0.78rem;color:var(--text-muted);">${lang === 'ar' ? 'الإجمالي المستحق' : 'Total Due'}</div>
+              <div class="price-main" style="font-size:1.45rem;">${formatPrice(totals.totalUsd)}</div>
+            </div>
+            <button type="submit" class="btn-primary">🔒 ${lang === 'ar' ? 'تأكيد وإتمام الطلب' : 'Complete Order'}</button>
+          </div>
+        </form>
+      `;
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const customerName = document.getElementById('buyerName').value.trim();
+      const customerEmail = document.getElementById('buyerEmail').value.trim();
+      const payload = {
+        customerName,
+        customerEmail,
+        currency,
+        paymentMethod: selectedGateway,
+        promoCode,
+        items: cart.map((c) => ({ id: c.id, qty: c.qty })),
+      };
+
+      let createdOrder = null;
+      if (liveBackend) {
+        const res = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        createdOrder = data.order;
+        state.orders.unshift(createdOrder);
+      } else {
+        const totals = getCartTotals();
+        const rate = state.settings.currencies[currency].rate;
+        createdOrder = {
+          id: 'OAS-' + Math.floor(10000 + Math.random() * 89999),
+          customerName,
+          customerEmail,
+          currency,
+          subtotal: Math.round(totals.subtotalUsd * rate * 100) / 100,
+          discount: Math.round(totals.discountUsd * rate * 100) / 100,
+          total: Math.round(totals.totalUsd * rate * 100) / 100,
+          paymentMethod: selectedGateway,
+          status: selectedGateway === 'bank_wire' ? 'pending' : 'paid',
+          createdAt: new Date().toISOString(),
+          licenseKey: `OAS-${Math.random().toString(16).slice(2, 6).toUpperCase()}-${customerName.slice(0, 4).toUpperCase().replace(/[^A-Z]/g, 'X')}-9F2A`,
+          items: cart.map((c) => {
+            const p = state.products.find((x) => x.id === c.id);
+            return { id: p.id, titleEn: p.titleEn, qty: c.qty, priceUsd: p.priceUsd };
+          }),
+        };
+        state.orders.unshift(createdOrder);
+      }
+
+      cart = [];
+      promoCode = '';
+      applyI18n();
+      document.getElementById('cartModalBody').innerHTML = `
+        <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
+        <div style="text-align:center;padding:18px 8px;">
+          <div style="font-size:3rem;margin-bottom:8px;">🎉</div>
+          <h2 style="margin-bottom:6px;">${lang === 'ar' ? 'تم إنشاء طلبك بنجاح!' : 'Order Confirmed!'}</h2>
+          <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:18px;">${lang === 'ar' ? 'تم حفظ الطلب وإصدار مفتاح الترخيص الرقمي الفوري.' : 'Your order is saved and your digital license key is ready.'}</p>
+          <div class="panel" style="text-align:start;display:grid;gap:10px;margin-bottom:16px;">
+            <div><strong>Order ID:</strong> <span class="chip emerald">${createdOrder.id}</span></div>
+            <div><strong>${lang === 'ar' ? 'طريقة الدفع' : 'Payment Method'}:</strong> ${createdOrder.paymentMethod.toUpperCase()}</div>
+            <div><strong>${lang === 'ar' ? 'الحالة' : 'Status'}:</strong> <span class="chip cyan">${createdOrder.status.toUpperCase()}</span></div>
+            <div><strong>${lang === 'ar' ? 'مفتاح الترخيص الرقمي' : 'License Key'}:</strong></div>
+            <div class="copy-row"><code>${createdOrder.licenseKey}</code><button class="btn-sm" onclick="copyText('${createdOrder.licenseKey}')">📋</button></div>
+          </div>
+          <button class="btn-primary" onclick="closeModal('cartModal');switchView('admin');selectAdminTab('orders')">${lang === 'ar' ? 'عرض الطلب في لوحة التحكم' : 'View in Admin Orders'}</button>
+        </div>
+      `;
+    }
+
+    // ==================== MCP HUB ====================
+    function renderMcpHub() {
+      const base = getBaseUrl();
+      const endpoints = [
+        { label: 'Streamable HTTP (Gemini / Claude / ChatGPT)', url: `${base}/api/mcp` },
+        { label: 'SSE Transport (Legacy MCP Clients)', url: `${base}/api/mcp/sse` },
+        { label: 'OpenAPI 3.1 Schema (ChatGPT Custom Actions)', url: `${base}/api/openapi.json` },
+      ];
+      document.getElementById('mcpEndpoints').innerHTML = endpoints.map((ep) => `
+        <div class="endpoint-box">
+          <label>${ep.label}</label>
+          <div class="copy-row"><code>${ep.url}</code><button class="btn-sm" onclick="copyText('${ep.url}')">📋</button></div>
+        </div>
+      `).join('');
+      document.getElementById('mcpCallsBadge').textContent = `Calls: ${state.settings.mcp.callsCount || 0}`;
+      selectMcpTab(activeMcpTab);
+    }
+
+    function selectMcpTab(tab) {
+      activeMcpTab = tab;
+      document.querySelectorAll('[data-mcp-tab]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-mcp-tab') === tab));
+      const base = getBaseUrl();
+      const key = state.settings.mcp.apiKey;
+      const labelEl = document.getElementById('mcpTabLabel');
+      const codeEl = document.getElementById('mcpConfigCode');
+
+      if (tab === 'gemini') {
+        labelEl.textContent = lang === 'ar' ? 'Google Gemini / Antigravity — mcp_config.json' : 'Google Gemini / Antigravity — mcp_config.json';
+        codeEl.textContent = JSON.stringify({
+          mcpServers: {
+            'oasis-store': {
+              url: `${base}/api/mcp`,
+              headers: { Authorization: `Bearer ${key}` },
+            },
+          },
+        }, null, 2);
+      } else if (tab === 'claude') {
+        labelEl.textContent = lang === 'ar' ? 'Claude Desktop — claude_desktop_config.json' : 'Claude Desktop — claude_desktop_config.json';
+        codeEl.textContent = JSON.stringify({
+          mcpServers: {
+            'oasis-store': {
+              command: 'npx',
+              args: ['-y', 'mcp-remote', `${base}/api/mcp`, '--header', `Authorization: Bearer ${key}`],
+            },
+          },
+        }, null, 2);
+      } else {
+        labelEl.textContent = lang === 'ar' ? 'ChatGPT — Remote MCP Connector & Custom GPT Actions' : 'ChatGPT — Remote MCP Connector & Custom GPT Actions';
+        codeEl.textContent = JSON.stringify({
+          connectorType: 'remote_mcp',
+          serverLabel: 'Oasis Global Store',
+          serverUrl: `${base}/api/mcp`,
+          authorization: `Bearer ${key}`,
+          openApiActionSchemaUrl: `${base}/api/openapi.json`,
+        }, null, 2);
+      }
+    }
+
+    function updateMcpToolArgs() {
+      const tool = document.getElementById('mcpToolSelect').value;
+      const samples = {
+        list_products: '{"category":"ai"}',
+        search_catalog: '{"query":"MCP"}',
+        get_product: '{"id":"prod-mcp-blueprint"}',
+        list_payment_methods: '{}',
+        get_store_stats: '{}',
+        get_order_status: `{"orderId":"${(state.orders[0] && state.orders[0].id) || 'OAS-84920'}"}`,
+        create_order: '{"customerName":"AI Agent Buyer","customerEmail":"ai@client.com","paymentMethod":"crypto","items":[{"id":"prod-growth-playbook","qty":1}]}',
+      };
+      document.getElementById('mcpArgsInput').value = samples[tool] || '{}';
+    }
+
+    async function runMcpPlayground() {
+      const tool = document.getElementById('mcpToolSelect').value;
+      let args = {};
+      try {
+        args = JSON.parse(document.getElementById('mcpArgsInput').value || '{}');
+      } catch (err) {
+        document.getElementById('mcpOutput').textContent = `// JSON Error: ${err.message}`;
+        return;
+      }
+
+      const rpcReq = { jsonrpc: '2.0', id: Date.now(), method: 'tools/call', params: { name: tool, arguments: args } };
+      let rpcRes;
+
+      if (liveBackend) {
+        const res = await fetch('/api/mcp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(rpcReq),
+        });
+        rpcRes = await res.json();
+        const storeRes = await fetch('/api/store');
+        const storeData = await storeRes.json();
+        state.settings = storeData.settings;
+        state.orders = storeData.orders;
+      } else {
+        // Standalone client-side MCP simulation mirroring server.js
+        state.settings.mcp.callsCount = (state.settings.mcp.callsCount || 0) + 1;
+        let data;
+        if (tool === 'list_products') {
+          data = state.products.filter((p) => !args.category || args.category === 'all' || p.category === args.category);
+        } else if (tool === 'search_catalog') {
+          const q = (args.query || '').toLowerCase();
+          data = state.products.filter((p) => [p.titleEn, p.titleAr, p.descEn, p.descAr].some((s) => s.toLowerCase().includes(q)));
+        } else if (tool === 'get_product') {
+          data = state.products.find((p) => p.id === args.id || p.sku === args.id) || { error: 'Not found' };
+        } else if (tool === 'list_payment_methods') {
+          data = state.settings.gateways.filter((g) => g.enabled);
+        } else if (tool === 'get_store_stats') {
+          data = { store: 'Oasis', domain: state.settings.domain, products: state.products.length, orders: state.orders.length, mcpCalls: state.settings.mcp.callsCount };
+        } else if (tool === 'get_order_status') {
+          data = state.orders.find((o) => o.id === args.orderId) || { error: 'Order not found' };
+        } else if (tool === 'create_order') {
+          const newOrder = { id: 'OAS-' + Math.floor(10000 + Math.random() * 89999), ...args, status: 'paid', createdAt: new Date().toISOString() };
+          state.orders.unshift(newOrder);
+          data = { success: true, order: newOrder };
+        }
+        rpcRes = { jsonrpc: '2.0', id: rpcReq.id, result: { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }], isError: false } };
+      }
+
+      document.getElementById('mcpCallsBadge').textContent = `Calls: ${state.settings.mcp.callsCount}`;
+      document.getElementById('mcpOutput').textContent = JSON.stringify({ request: rpcReq, response: rpcRes }, null, 2);
+    }
+
+    // ==================== ADMIN ====================
+    function selectAdminTab(tab) {
+      document.querySelectorAll('[data-admin-tab]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-admin-tab') === tab));
+      ['products', 'orders', 'gateways', 'settings'].forEach((tName) => {
+        document.getElementById(`admin-${tName}`).style.display = tName === tab ? 'block' : 'none';
+      });
+    }
+
+    function renderAdmin() {
+      const revenueUsd = state.orders.filter((o) => o.status !== 'refunded').reduce((sum, o) => {
+        const rate = (state.settings.currencies[o.currency] || { rate: 1 }).rate;
+        return sum + Number(o.total || 0) / rate;
+      }, 0);
+
+      document.getElementById('adminKpis').innerHTML = `
+        <div class="kpi-card"><span>${lang === 'ar' ? 'إجمالي الإيرادات' : 'Gross Revenue'}</span><strong style="color:#34d399;">${formatPrice(revenueUsd)}</strong></div>
+        <div class="kpi-card"><span>${lang === 'ar' ? 'إجمالي الطلبات' : 'Total Orders'}</span><strong>${state.orders.length}</strong></div>
+        <div class="kpi-card"><span>${lang === 'ar' ? 'المنتجات والخدمات' : 'Active Products'}</span><strong>${state.products.length}</strong></div>
+        <div class="kpi-card"><span>${lang === 'ar' ? 'بوابات الدفع' : 'Active Gateways'}</span><strong>${state.settings.gateways.filter((g) => g.enabled).length}</strong></div>
+        <div class="kpi-card"><span>${lang === 'ar' ? 'طلبات MCP' : 'MCP Tool Calls'}</span><strong style="color:#67e8f9;">${state.settings.mcp.callsCount || 0}</strong></div>
+      `;
+
+      document.getElementById('adminProductsTable').innerHTML = `
+        <table>
+          <thead><tr><th>SKU</th><th>${lang === 'ar' ? 'المنتج' : 'Product'}</th><th>${lang === 'ar' ? 'التصنيف' : 'Category'}</th><th>${lang === 'ar' ? 'السعر' : 'Price'}</th><th></th></tr></thead>
+          <tbody>
+            ${state.products.map((p) => `
+              <tr>
+                <td><span class="chip">${p.sku}</span></td>
+                <td>${p.icon} <strong>${lang === 'ar' ? p.titleAr : p.titleEn}</strong></td>
+                <td>${p.category}</td>
+                <td style="color:#34d399;font-weight:700;direction:ltr;">${formatPrice(p.priceUsd)}</td>
+                <td><button class="btn-sm danger" onclick="deleteProduct('${p.id}')">🗑️</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById('adminOrdersTable').innerHTML = `
+        <table>
+          <thead><tr><th>Order ID</th><th>${lang === 'ar' ? 'العميل' : 'Customer'}</th><th>${lang === 'ar' ? 'البوابة' : 'Gateway'}</th><th>${lang === 'ar' ? 'الإجمالي' : 'Total'}</th><th>${lang === 'ar' ? 'الحالة' : 'Status'}</th></tr></thead>
+          <tbody>
+            ${state.orders.map((o) => `
+              <tr>
+                <td><span class="chip emerald">${o.id}</span></td>
+                <td><strong>${o.customerName}</strong><div style="font-size:0.74rem;color:var(--text-muted);">${o.customerEmail}</div></td>
+                <td><span class="chip">${o.paymentMethod}</span></td>
+                <td style="direction:ltr;font-weight:700;">${o.currency} ${o.total}</td>
+                <td>
+                  <select class="pill-btn" style="padding:4px 8px;font-size:0.78rem;" onchange="updateOrderStatus('${o.id}', this.value)">
+                    ${['pending', 'paid', 'delivered', 'refunded'].map((s) => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById('adminGatewaysGrid').innerHTML = state.settings.gateways.map((g) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="chip ${g.enabled ? 'emerald' : ''}">${g.enabled ? 'ON' : 'OFF'}</span>
+            <span class="chip">${g.badge}</span>
+          </div>
+          <div style="font-weight:700;">${lang === 'ar' ? g.nameAr : g.nameEn}</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">${lang === 'ar' ? g.subtitleAr : g.subtitleEn}</div>
+          <div style="font-size:0.74rem;color:var(--cyan-light);direction:ltr;">ENV: <code>${g.configKey}</code></div>
+          <button class="btn-sm ${g.enabled ? '' : 'primary'}" onclick="toggleGateway('${g.id}')">${g.enabled ? (lang === 'ar' ? 'تعطيل' : 'Disable') : (lang === 'ar' ? 'تفعيل' : 'Enable')}</button>
+        </div>
+      `).join('');
+
+      document.getElementById('domainInput').value = state.settings.domain;
+      document.getElementById('mcpKeyInput').value = state.settings.mcp.apiKey;
+      document.getElementById('toggleMcpBtn').textContent = `⚡ MCP: ${state.settings.mcp.enabled ? 'ON' : 'OFF'}`;
+    }
+
+    async function addProduct(e) {
+      e.preventDefault();
+      const body = {
+        titleAr: document.getElementById('newTitleAr').value.trim(),
+        titleEn: document.getElementById('newTitleEn').value.trim(),
+        priceUsd: Number(document.getElementById('newPrice').value),
+        category: document.getElementById('newCategory').value,
+        type: document.getElementById('newType').value,
+        icon: document.getElementById('newIcon').value.trim() || '✨',
+      };
+      if (liveBackend) {
+        const res = await fetch('/api/products', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await res.json();
+        state.products.unshift(data.product);
+      } else {
+        state.products.unshift({
+          id: 'prod-' + Date.now(),
+          sku: 'OAS-' + Math.floor(100 + Math.random() * 899),
+          ...body,
+          originalPriceUsd: Math.round(body.priceUsd * 1.3),
+          rating: 5.0,
+          salesCount: 0,
+          descEn: 'International digital product delivered instantly.',
+          descAr: 'منتج رقمي عالمي بتسليم فوري.',
+          deliveryEn: body.type === 'digital' ? 'Instant Download' : '3–5 Business Days',
+          deliveryAr: body.type === 'digital' ? 'تحميل فوري' : '3–5 أيام عمل',
+        });
+      }
+      e.target.reset();
+      document.getElementById('newPrice').value = 99;
+      document.getElementById('newIcon').value = '✨';
+      renderAll();
+      showToast(lang === 'ar' ? 'تمت إضافة المنتج ✓' : 'Product added ✓');
+    }
+
+    async function deleteProduct(id) {
+      if (liveBackend) await fetch(`/api/products/${id}`, { method: 'DELETE' });
+      state.products = state.products.filter((p) => p.id !== id);
+      renderAll();
+    }
+
+    async function updateOrderStatus(id, status) {
+      if (liveBackend) await fetch(`/api/orders/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
+      const o = state.orders.find((x) => x.id === id);
+      if (o) o.status = status;
+      renderAdmin();
+    }
+
+    async function toggleGateway(id) {
+      if (liveBackend) {
+        const res = await fetch('/api/settings', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ toggleGatewayId: id }) });
+        state.settings = (await res.json()).settings;
+      } else {
+        const gw = state.settings.gateways.find((g) => g.id === id);
+        if (gw) gw.enabled = !gw.enabled;
+      }
+      renderAll();
+    }
+
+    async function saveDomain() {
+      const domain = document.getElementById('domainInput').value.replace(/^https?:\/\//, '').replace(/\/$/, '').trim();
+      if (!domain) return;
+      if (liveBackend) {
+        const res = await fetch('/api/settings', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ domain }) });
+        state.settings = (await res.json()).settings;
+      } else {
+        state.settings.domain = domain;
+        state.settings.siteUrl = `https://${domain}`;
+      }
+      renderAll();
+      showToast(lang === 'ar' ? 'تم تحديث النطاق ✓' : 'Domain updated ✓');
+    }
+
+    async function rotateMcpKey() {
+      if (liveBackend) {
+        const res = await fetch('/api/settings', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rotateMcpKey: true }) });
+        state.settings = (await res.json()).settings;
+      } else {
+        state.settings.mcp.apiKey = 'oasis_mcp_' + Math.random().toString(16).slice(2, 14);
+      }
+      renderAll();
+      showToast(lang === 'ar' ? 'تم تدوير مفتاح MCP ✓' : 'MCP key rotated ✓');
+    }
+
+    async function toggleMcpEnabled() {
+      const next = !state.settings.mcp.enabled;
+      if (liveBackend) {
+        const res = await fetch('/api/settings', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mcpEnabled: next }) });
+        state.settings = (await res.json()).settings;
+      } else {
+        state.settings.mcp.enabled = next;
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      applyI18n();
+      renderCategories();
+      renderProducts();
+      renderMcpHub();
+      renderAdmin();
+    }
+
+    bootstrap();
+
+    // Register Service Worker for PWA installability (Android / iPhone)
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
